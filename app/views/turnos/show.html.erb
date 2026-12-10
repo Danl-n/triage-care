@@ -8,10 +8,11 @@
 <p><strong><%= Turno.human_attribute_name(:modalidad) %>:</strong> <%= texto_enum(Turno, :modalidad, @turno.modalidad) %></p>
 <p><strong><%= Turno.human_attribute_name(:tiempo_llegada_minutos) %>:</strong> <%= @turno.tiempo_llegada_minutos %></p>
 
-<p>
-  <%= link_to "Editar", edit_turno_path(@turno) %> |
-  <%= link_to "Volver al listado", turnos_path %>
-</p>
-
-<%= button_to "Eliminar", @turno, method: :delete,
-      form: { data: { turbo_confirm: "¿Seguro que deseas eliminar este turno?" } } %>
+<div class="acciones">
+  <% if puede?("turnos:gestionar") %>
+    <%= link_to "Editar", edit_turno_path(@turno), class: "boton" %>
+    <%= button_to "Eliminar", @turno, method: :delete, class: "boton boton--peligro",
+          form: { data: { turbo_confirm: "¿Seguro que deseas eliminar este turno?" } } %>
+  <% end %>
+  <%= link_to "Volver al listado", turnos_path, class: "boton boton--secundario" %>
+</div>

@@ -11,7 +11,7 @@ module Triage
     end
 
     def valorar(signos, atencion: @atencion, tomada_en: @llegada + 5.minutes)
-      toma = atencion.tomas.new(signos.to_h.merge(registrada_por: users(:one), tomada_en: tomada_en))
+      toma = atencion.tomas.new(signos.to_h.merge(registrada_por: users(:enfermero), tomada_en: tomada_en))
       ValoradorToma.new.valorar(toma)
     end
 

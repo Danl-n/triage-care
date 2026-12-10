@@ -2,7 +2,9 @@
 
 <h1>Turnos</h1>
 
-<p><%= link_to "Nuevo turno", new_turno_path %></p>
+<% if puede?("turnos:gestionar") %>
+  <p><%= link_to "Nuevo turno", new_turno_path, class: "boton" %></p>
+<% end %>
 
 <table>
   <thead>
@@ -27,7 +29,7 @@
         <td><%= turno.tiempo_llegada_minutos %></td>
         <td>
           <%= link_to "Ver", turno %>
-          <%= link_to "Editar", edit_turno_path(turno) %>
+          <%= link_to "Editar", edit_turno_path(turno) if puede?("turnos:gestionar") %>
         </td>
       </tr>
     <% end %>

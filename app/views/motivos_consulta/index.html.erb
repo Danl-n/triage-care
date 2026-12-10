@@ -2,7 +2,9 @@
 
 <h1>Motivos de consulta</h1>
 
-<p><%= link_to "Nuevo motivo de consulta", new_motivo_consulta_path %></p>
+<% if puede?("motivos_consulta:gestionar") %>
+  <p><%= link_to "Nuevo motivo de consulta", new_motivo_consulta_path, class: "boton" %></p>
+<% end %>
 
 <table>
   <thead>
@@ -25,7 +27,7 @@
         <td><%= motivo_consulta.duracion_estimada_minutos %></td>
         <td>
           <%= link_to "Ver", motivo_consulta %>
-          <%= link_to "Editar", edit_motivo_consulta_path(motivo_consulta) %>
+          <%= link_to "Editar", edit_motivo_consulta_path(motivo_consulta) if puede?("motivos_consulta:gestionar") %>
         </td>
       </tr>
     <% end %>

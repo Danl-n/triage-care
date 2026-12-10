@@ -49,4 +49,14 @@
       <li><%= link_to "Niveles de riesgo", niveles_riesgo_path %></li>
     </ul>
   </section>
+
+  <% if puede?("usuarios:gestionar") %>
+    <section>
+      <h2>Seguridad</h2>
+      <ul>
+        <li><%= link_to "Usuarios", users_path %></li>
+        <li><%= link_to "Roles y permisos", roles_path %></li>
+      </ul>
+    </section>
+  <% end %>
 </div>

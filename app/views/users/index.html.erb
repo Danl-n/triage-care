@@ -1,0 +1,32 @@
+<% content_for :title, "Usuarios" %>
+
+<h1>Usuarios</h1>
+
+<p>
+  <%= link_to "Nuevo usuario", new_user_path, class: "boton" %>
+  <%= link_to "Roles y permisos", roles_path, class: "boton boton--secundario" %>
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th><%= User.human_attribute_name(:email_address) %></th>
+      <th><%= User.human_attribute_name(:rol) %></th>
+      <th><%= User.human_attribute_name(:permisos_especiales) %></th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @users.each do |user| %>
+      <tr>
+        <td><%= user.email_address %></td>
+        <td><%= user.rol.nombre %></td>
+        <td><%= user.permisos_especiales.map(&:codigo).join(", ") %></td>
+        <td>
+          <%= link_to "Ver", user %>
+          <%= link_to "Editar", edit_user_path(user) %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

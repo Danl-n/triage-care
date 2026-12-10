@@ -2,7 +2,9 @@
 
 <h1>Quirófanos</h1>
 
-<p><%= link_to "Nuevo quirófano", new_quirofano_path %></p>
+<% if puede?("quirofanos:gestionar") %>
+  <p><%= link_to "Nuevo quirófano", new_quirofano_path, class: "boton" %></p>
+<% end %>
 
 <table>
   <thead>
@@ -19,7 +21,7 @@
         <td><%= texto_enum(Quirofano, :estado, quirofano.estado) %></td>
         <td>
           <%= link_to "Ver", quirofano %>
-          <%= link_to "Editar", edit_quirofano_path(quirofano) %>
+          <%= link_to "Editar", edit_quirofano_path(quirofano) if puede?("quirofanos:gestionar") %>
         </td>
       </tr>
     <% end %>

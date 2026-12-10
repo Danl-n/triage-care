@@ -3,7 +3,7 @@ require "test_helper"
 class MedicosControllerTest < ActionDispatch::IntegrationTest
   setup do
     @medico = medicos(:vera)
-    sign_in_as users(:one)
+    sign_in_as users(:admin)
   end
 
   test "lista, muestra y abre los formularios" do

@@ -1,0 +1,37 @@
+<%= form_with(model: user) do |form| %>
+  <%= render "shared/errores", registro: user %>
+
+  <div class="campo">
+    <%= form.label :email_address %>
+    <%= form.email_field :email_address, autocomplete: "off" %>
+  </div>
+
+  <div class="campo">
+    <%= form.label :password %>
+    <%= form.password_field :password, autocomplete: "new-password" %>
+    <% if user.persisted? %><small>Déjala en blanco para no cambiarla.</small><% end %>
+  </div>
+
+  <div class="campo">
+    <%= form.label :password_confirmation %>
+    <%= form.password_field :password_confirmation, autocomplete: "new-password" %>
+  </div>
+
+  <div class="campo">
+    <%= form.label :rol_id %>
+    <%= form.collection_select :rol_id, Rol.alfabeticos, :id, :nombre, { prompt: "Seleccione un rol" } %>
+  </div>
+
+  <fieldset>
+    <legend><%= User.human_attribute_name(:permisos_especiales) %></legend>
+    <p><small>Se suman a los permisos del rol. Ejemplo: "motivos_consulta:gestionar" para el médico coordinador.</small></p>
+    <%= form.collection_check_boxes :permiso_especial_ids, Permiso.ordenados, :id, :codigo do |opcion| %>
+      <div class="campo-check">
+        <%= opcion.check_box %>
+        <%= opcion.label { "#{opcion.text} · #{opcion.object.descripcion}" } %>
+      </div>
+    <% end %>
+  </fieldset>
+
+  <%= form.submit "Guardar" %>
+<% end %>

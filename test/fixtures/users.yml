@@ -1,9 +1,22 @@
 <% password_digest = BCrypt::Password.create("password") %>
 
-one:
-  email_address: one@example.com
+admin:
+  email_address: admin@example.com
   password_digest: <%= password_digest %>
+  rol: administrador
 
-two:
-  email_address: two@example.com
+enfermero:
+  email_address: enfermero@example.com
   password_digest: <%= password_digest %>
+  rol: enfermero
+
+medico:
+  email_address: medico@example.com
+  password_digest: <%= password_digest %>
+  rol: medico
+
+# Médico con el permiso especial "motivos_consulta:gestionar" (ver usuario_permisos.yml).
+coordinador:
+  email_address: coordinador@example.com
+  password_digest: <%= password_digest %>
+  rol: medico

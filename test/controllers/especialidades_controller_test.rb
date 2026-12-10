@@ -3,7 +3,7 @@ require "test_helper"
 class EspecialidadesControllerTest < ActionDispatch::IntegrationTest
   setup do
     @especialidad = especialidades(:anestesiologia)
-    sign_in_as users(:one)
+    sign_in_as users(:admin)
   end
 
   test "lista, muestra y abre los formularios" do

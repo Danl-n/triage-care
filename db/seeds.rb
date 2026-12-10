@@ -1,11 +1,40 @@
 # Datos iniciales de TriageCare. Todo es idempotente (find_or_create_by!): se puede
 # ejecutar varias veces sin duplicar nada. En Render corre en cada deploy.
 
-# --- Usuario administrador ---------------------------------------------------
-# La contraseña se lee del entorno y no tiene valor por defecto (fail fast).
-admin = User.find_or_create_by!(email_address: ENV.fetch("TRIAGE_CARE_ADMIN_EMAIL", "admin@triagecare.ec")) do |user|
-  user.password = ENV.fetch("TRIAGE_CARE_ADMIN_PASSWORD")
+# --- Roles y permisos --------------------------------------------------------
+# La matriz vive en un YAML que también leen los fixtures de las pruebas (una sola fuente).
+# Cada deploy agrega los permisos que falten; nunca quita los que ya tiene un rol.
+matriz = YAML.load_file(Rails.root.join("db/seeds/roles_permisos.yml"))
+
+permisos = matriz["permisos"].to_h do |codigo, descripcion|
+  [ codigo, Permiso.find_or_create_by!(codigo: codigo) { |nuevo| nuevo.descripcion = descripcion } ]
 end
+
+roles = matriz["roles"].to_h do |clave, datos|
+  rol = Rol.find_or_create_by!(nombre: datos["nombre"]) { |nuevo| nuevo.descripcion = datos["descripcion"] }
+  datos["permisos"].each { |codigo| rol.rol_permisos.find_or_create_by!(permiso: permisos.fetch(codigo)) }
+  [ clave, rol ]
+end
+
+# --- Usuarios ----------------------------------------------------------------
+# Las contraseñas se leen del entorno y no tienen valor por defecto (fail fast).
+User.find_or_create_by!(email_address: ENV.fetch("TRIAGE_CARE_ADMIN_EMAIL", "admin@triagecare.ec")) do |user|
+  user.password = ENV.fetch("TRIAGE_CARE_ADMIN_PASSWORD")
+  user.rol = roles.fetch("administrador")
+end
+
+# Usuarios de demostración: uno por rol, más el médico coordinador. Comparten la contraseña de demo.
+crear_usuario_demo = lambda do |correo, rol|
+  User.find_or_create_by!(email_address: correo) do |user|
+    user.password = ENV.fetch("TRIAGE_CARE_DEMO_PASSWORD")
+    user.rol = roles.fetch(rol)
+  end
+end
+
+enfermero = crear_usuario_demo.call("enfermero@triagecare.ec", "enfermero")
+usuario_medico = crear_usuario_demo.call("medico@triagecare.ec", "medico")
+coordinador = crear_usuario_demo.call("coordinador@triagecare.ec", "medico")
+coordinador.usuario_permisos.find_or_create_by!(permiso: permisos.fetch("motivos_consulta:gestionar"))
 
 # --- Provincias y cantones del Ecuador ---------------------------------------
 YAML.load_file(Rails.root.join("db/seeds/provincias_cantones.yml")).each do |datos|
@@ -57,6 +86,12 @@ medicos = [
     nuevo.especialidad = especialidades.fetch(especialidad)
   end
   [ apellidos, medico ]
+end
+
+# Cuentas de usuario de los médicos de demostración (para saber quién confirma un plan).
+{ "Mendoza" => usuario_medico, "Paredes" => coordinador }.each do |apellido, usuario|
+  medico = medicos.fetch(apellido)
+  medico.update!(usuario: usuario) if medico.usuario.nil?
 end
 
 # Los turnos dependen de la fecha: solo se generan si no hay ninguno.
@@ -177,7 +212,7 @@ if Atencion.none?
   end
 
   registrar_toma = lambda do |atencion, minutos_despues_de_llegar, signos|
-    toma = atencion.tomas.new(signos.merge(registrada_por: admin,
+    toma = atencion.tomas.new(signos.merge(registrada_por: enfermero,
                                            tomada_en: atencion.hora_llegada + minutos_despues_de_llegar.minutes))
     valorador.valorar(toma).save!
   end

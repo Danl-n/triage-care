@@ -1,4 +1,5 @@
 class AtencionesController < ApplicationController
+  requiere_permiso "atenciones:crear", only: %i[ new create edit update destroy ]
   before_action :set_atencion, only: %i[ show edit update destroy ]
 
   def index

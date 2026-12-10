@@ -8,7 +8,9 @@
 <p><strong><%= NivelRiesgo.human_attribute_name(:frecuencia_toma_minutos) %>:</strong> <%= @nivel_riesgo.frecuencia_toma_minutos %></p>
 <p><strong><%= NivelRiesgo.human_attribute_name(:limite_derivacion_minutos) %>:</strong> <%= @nivel_riesgo.limite_derivacion_minutos %></p>
 
-<p>
-  <%= link_to "Editar tiempos", edit_nivel_riesgo_path(@nivel_riesgo) %> |
-  <%= link_to "Volver al listado", niveles_riesgo_path %>
-</p>
+<div class="acciones">
+  <% if puede?("niveles_riesgo:gestionar") %>
+    <%= link_to "Editar tiempos", edit_nivel_riesgo_path(@nivel_riesgo), class: "boton" %>
+  <% end %>
+  <%= link_to "Volver al listado", niveles_riesgo_path, class: "boton boton--secundario" %>
+</div>

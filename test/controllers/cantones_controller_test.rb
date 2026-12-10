@@ -3,7 +3,7 @@ require "test_helper"
 class CantonesControllerTest < ActionDispatch::IntegrationTest
   setup do
     @canton = cantones(:guayaquil)
-    sign_in_as users(:one)
+    sign_in_as users(:admin)
   end
 
   test "lista, muestra y abre los formularios" do

@@ -1,0 +1,6 @@
+# Nombre del fixture = código con "_" en lugar de ":" (por ejemplo, pacientes_crear).
+<% YAML.load_file(Rails.root.join("db/seeds/roles_permisos.yml"))["permisos"].each do |codigo, descripcion| %>
+<%= codigo.tr(":", "_") %>:
+  codigo: "<%= codigo %>"
+  descripcion: <%= descripcion %>
+<% end %>

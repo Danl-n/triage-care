@@ -1,4 +1,5 @@
 class InsumosController < ApplicationController
+  requiere_permiso "insumos:gestionar", only: %i[ new create edit update destroy ]
   before_action :set_insumo, only: %i[ show edit update destroy ]
 
   def index

@@ -1,6 +1,7 @@
 # Los 4 niveles de riesgo se crean por seed. Aquí solo se consultan y se editan
 # sus tiempos: por eso no hay new, create ni destroy (ver config/routes.rb).
 class NivelesRiesgoController < ApplicationController
+  requiere_permiso "niveles_riesgo:gestionar", only: %i[ edit update ]
   before_action :set_nivel_riesgo, only: %i[ show edit update ]
 
   def index

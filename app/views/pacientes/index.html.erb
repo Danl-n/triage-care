@@ -2,7 +2,9 @@
 
 <h1>Pacientes</h1>
 
-<p><%= link_to "Nuevo paciente", new_paciente_path %></p>
+<% if puede?("pacientes:crear") %>
+  <p><%= link_to "Nuevo paciente", new_paciente_path, class: "boton" %></p>
+<% end %>
 
 <table>
   <thead>
@@ -27,7 +29,7 @@
         <td><%= paciente.canton.nombre %> (<%= paciente.canton.provincia.nombre %>)</td>
         <td>
           <%= link_to "Ver", paciente %>
-          <%= link_to "Editar", edit_paciente_path(paciente) %>
+          <%= link_to "Editar", edit_paciente_path(paciente) if puede?("pacientes:editar") %>
         </td>
       </tr>
     <% end %>

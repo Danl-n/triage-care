@@ -32,10 +32,11 @@
   <p>No requiere insumos.</p>
 <% end %>
 
-<p>
-  <%= link_to "Editar", edit_motivo_consulta_path(@motivo_consulta) %> |
-  <%= link_to "Volver al listado", motivos_consulta_path %>
-</p>
-
-<%= button_to "Eliminar", @motivo_consulta, method: :delete,
-      form: { data: { turbo_confirm: "¿Seguro que deseas eliminar este motivo de consulta?" } } %>
+<div class="acciones">
+  <% if puede?("motivos_consulta:gestionar") %>
+    <%= link_to "Editar", edit_motivo_consulta_path(@motivo_consulta), class: "boton" %>
+    <%= button_to "Eliminar", @motivo_consulta, method: :delete, class: "boton boton--peligro",
+          form: { data: { turbo_confirm: "¿Seguro que deseas eliminar este motivo de consulta?" } } %>
+  <% end %>
+  <%= link_to "Volver al listado", motivos_consulta_path, class: "boton boton--secundario" %>
+</div>

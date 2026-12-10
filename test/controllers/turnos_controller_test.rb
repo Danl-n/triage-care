@@ -3,7 +3,7 @@ require "test_helper"
 class TurnosControllerTest < ActionDispatch::IntegrationTest
   setup do
     @turno = turnos(:diurno)
-    sign_in_as users(:one)
+    sign_in_as users(:admin)
   end
 
   def datos_validos(**cambios)

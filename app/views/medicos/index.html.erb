@@ -2,7 +2,9 @@
 
 <h1>Médicos</h1>
 
-<p><%= link_to "Nuevo médico", new_medico_path %></p>
+<% if puede?("catalogos:gestionar") %>
+  <p><%= link_to "Nuevo médico", new_medico_path, class: "boton" %></p>
+<% end %>
 
 <table>
   <thead>
@@ -23,7 +25,7 @@
         <td><%= medico.especialidad.nombre %></td>
         <td>
           <%= link_to "Ver", medico %>
-          <%= link_to "Editar", edit_medico_path(medico) %>
+          <%= link_to "Editar", edit_medico_path(medico) if puede?("catalogos:gestionar") %>
         </td>
       </tr>
     <% end %>

@@ -1,4 +1,5 @@
 class TurnosController < ApplicationController
+  requiere_permiso "turnos:gestionar", only: %i[ new create edit update destroy ]
   before_action :set_turno, only: %i[ show edit update destroy ]
 
   def index

@@ -1,4 +1,5 @@
 class QuirofanosController < ApplicationController
+  requiere_permiso "quirofanos:gestionar", only: %i[ new create edit update destroy ]
   before_action :set_quirofano, only: %i[ show edit update destroy ]
 
   def index

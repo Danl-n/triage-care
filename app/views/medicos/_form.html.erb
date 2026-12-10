@@ -22,5 +22,12 @@
           { prompt: "Seleccione una especialidad" } %>
   </div>
 
+  <div class="campo">
+    <%= form.label :usuario_id %>
+    <%= form.collection_select :usuario_id, User.order(:email_address), :id, :email_address,
+          { include_blank: "Sin usuario" } %>
+    <small>Opcional: la cuenta con la que este médico inicia sesión y confirma planes.</small>
+  </div>
+
   <%= form.submit "Guardar" %>
 <% end %>

@@ -1,4 +1,6 @@
 class PacientesController < ApplicationController
+  requiere_permiso "pacientes:crear", only: %i[ new create ]
+  requiere_permiso "pacientes:editar", only: %i[ edit update destroy ]
   before_action :set_paciente, only: %i[ show edit update destroy ]
 
   def index

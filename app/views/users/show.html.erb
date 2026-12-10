@@ -1,0 +1,26 @@
+<% content_for :title, @user.email_address %>
+
+<h1><%= @user.email_address %></h1>
+
+<p><strong><%= User.human_attribute_name(:rol) %>:</strong> <%= @user.rol.nombre %></p>
+<p>
+  <strong>Médico vinculado:</strong>
+  <%= @user.medico ? link_to(@user.medico.nombre_completo, @user.medico) : "Ninguno" %>
+</p>
+
+<h2>Permisos efectivos</h2>
+<ul>
+  <% @user.rol.permisos.ordenados.each do |permiso| %>
+    <li><code><%= permiso.codigo %></code> · <%= permiso.descripcion %> <small>(del rol)</small></li>
+  <% end %>
+  <% @user.permisos_especiales.ordenados.each do |permiso| %>
+    <li><code><%= permiso.codigo %></code> · <%= permiso.descripcion %> <small>(especial)</small></li>
+  <% end %>
+</ul>
+
+<div class="acciones">
+  <%= link_to "Editar", edit_user_path(@user), class: "boton" %>
+  <%= button_to "Eliminar", @user, method: :delete, class: "boton boton--peligro",
+        form: { data: { turbo_confirm: "¿Seguro que deseas eliminar este usuario?" } } %>
+  <%= link_to "Volver al listado", users_path, class: "boton boton--secundario" %>
+</div>

@@ -3,6 +3,10 @@ Rails.application.routes.draw do
 
   root "panel#index"
 
+  # Usuarios, roles y permisos (solo el administrador). El modelo es User; la URL, /usuarios.
+  resources :users, path: "usuarios"
+  resources :roles, only: %i[ index ]
+
   # Triaje (etapa 1 del core)
   get "cola", to: "cola#index", as: :cola
   # Las tomas cuelgan de su atención (/atenciones/:atencion_id/tomas) y no se editan ni se borran.

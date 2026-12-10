@@ -24,7 +24,8 @@
       <nav class="menu">
         <%= link_to "TriageCare · Panel", root_path %>
         <%= link_to "Cola priorizada", cola_path %>
-        <span class="usuario"><%= Current.user.email_address %></span>
+        <%= link_to "Usuarios", users_path if puede?("usuarios:gestionar") %>
+        <span class="usuario"><%= Current.user.email_address %> · <%= Current.user.rol.nombre %></span>
         <%= button_to "Cerrar sesión", session_path, method: :delete %>
       </nav>
     <% end %>

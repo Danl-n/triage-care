@@ -2,7 +2,9 @@
 
 <h1>Provincias</h1>
 
-<p><%= link_to "Nueva provincia", new_provincia_path %></p>
+<% if puede?("catalogos:gestionar") %>
+  <p><%= link_to "Nueva provincia", new_provincia_path, class: "boton" %></p>
+<% end %>
 
 <table>
   <thead>
@@ -19,7 +21,7 @@
         <td><%= provincia.nombre %></td>
         <td>
           <%= link_to "Ver", provincia %>
-          <%= link_to "Editar", edit_provincia_path(provincia) %>
+          <%= link_to "Editar", edit_provincia_path(provincia) if puede?("catalogos:gestionar") %>
         </td>
       </tr>
     <% end %>

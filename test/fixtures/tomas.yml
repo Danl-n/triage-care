@@ -4,7 +4,7 @@
 # Toma hace 35 min + 60 min de frecuencia = dentro de 25 min.
 valentina_primera:
   atencion: valentina_en_espera
-  registrada_por: one
+  registrada_por: enfermero
   tomada_en: <%= 35.minutes.ago.utc.to_fs(:db) %>
   frecuencia_respiratoria: 18
   spo2: 97

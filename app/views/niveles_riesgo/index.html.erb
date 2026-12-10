@@ -27,7 +27,7 @@
         <td><%= nivel_riesgo.limite_derivacion_minutos %></td>
         <td>
           <%= link_to "Ver", nivel_riesgo %>
-          <%= link_to "Editar", edit_nivel_riesgo_path(nivel_riesgo) %>
+          <%= link_to "Editar", edit_nivel_riesgo_path(nivel_riesgo) if puede?("niveles_riesgo:gestionar") %>
         </td>
       </tr>
     <% end %>

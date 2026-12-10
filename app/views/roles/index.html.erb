@@ -1,0 +1,35 @@
+<% content_for :title, "Roles y permisos" %>
+
+<h1>Roles y permisos</h1>
+
+<p>
+  <small>
+    La matriz se define en <code>db/seeds/roles_permisos.yml</code>. Consultar (listados y detalles) no
+    necesita permiso. Los permisos especiales se asignan a cada usuario desde su formulario.
+  </small>
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Permiso</th>
+      <th>Descripción</th>
+      <% @roles.each do |rol| %>
+        <th><%= rol.nombre %></th>
+      <% end %>
+    </tr>
+  </thead>
+  <tbody>
+    <% @permisos.each do |permiso| %>
+      <tr>
+        <td><code><%= permiso.codigo %></code></td>
+        <td><%= permiso.descripcion %></td>
+        <% @roles.each do |rol| %>
+          <td><%= "✔" if rol.permisos.include?(permiso) %></td>
+        <% end %>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<p><%= link_to "Volver a usuarios", users_path %></p>

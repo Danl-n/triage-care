@@ -3,12 +3,12 @@ require "test_helper"
 class ColaControllerTest < ActionDispatch::IntegrationTest
   include SignosDePrueba
 
-  setup { sign_in_as users(:one) }
+  setup { sign_in_as users(:enfermero) }
 
   def atencion_con_toma(paciente, signos)
     atencion = Atencion.create!(paciente: paciente, motivo_consulta: motivos_consulta(:herida),
                                 hora_llegada: 20.minutes.ago)
-    toma = atencion.tomas.new(signos.to_h.merge(registrada_por: users(:one)))
+    toma = atencion.tomas.new(signos.to_h.merge(registrada_por: users(:enfermero)))
     Triage::ValoradorToma.new.valorar(toma).save!
     atencion
   end

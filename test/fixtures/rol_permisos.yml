@@ -1,0 +1,7 @@
+<% YAML.load_file(Rails.root.join("db/seeds/roles_permisos.yml"))["roles"].each do |clave, rol| %>
+<% rol["permisos"].each do |codigo| %>
+<%= clave %>_<%= codigo.tr(":", "_") %>:
+  rol: <%= clave %>
+  permiso: <%= codigo.tr(":", "_") %>
+<% end %>
+<% end %>

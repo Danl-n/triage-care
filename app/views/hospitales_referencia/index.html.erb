@@ -2,7 +2,9 @@
 
 <h1>Hospitales de referencia</h1>
 
-<p><%= link_to "Nuevo hospital de referencia", new_hospital_referencia_path %></p>
+<% if puede?("catalogos:gestionar") %>
+  <p><%= link_to "Nuevo hospital de referencia", new_hospital_referencia_path, class: "boton" %></p>
+<% end %>
 
 <table>
   <thead>
@@ -21,7 +23,7 @@
         <td><%= hospital_referencia.telefono %></td>
         <td>
           <%= link_to "Ver", hospital_referencia %>
-          <%= link_to "Editar", edit_hospital_referencia_path(hospital_referencia) %>
+          <%= link_to "Editar", edit_hospital_referencia_path(hospital_referencia) if puede?("catalogos:gestionar") %>
         </td>
       </tr>
     <% end %>

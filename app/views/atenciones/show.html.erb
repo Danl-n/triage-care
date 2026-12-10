@@ -11,7 +11,9 @@
 <h2>Historial de tomas de signos (<%= @tomas.size %>)</h2>
 
 <% if @atencion.abierta? %>
-  <p><%= link_to "Nueva toma de signos", new_atencion_toma_path(@atencion) %></p>
+  <% if puede?("tomas:crear") %>
+    <p><%= link_to "Nueva toma de signos", new_atencion_toma_path(@atencion), class: "boton" %></p>
+  <% end %>
 <% else %>
   <p><small>La atención está cerrada: no admite nuevas tomas.</small></p>
 <% end %>
@@ -57,10 +59,11 @@
   </table>
 <% end %>
 
-<p>
-  <%= link_to "Editar", edit_atencion_path(@atencion) %> |
-  <%= link_to "Volver al listado", atenciones_path %>
-</p>
-
-<%= button_to "Eliminar", @atencion, method: :delete,
-      form: { data: { turbo_confirm: "¿Seguro que deseas eliminar esta atención?" } } %>
+<div class="acciones">
+  <% if puede?("atenciones:crear") %>
+    <%= link_to "Editar", edit_atencion_path(@atencion), class: "boton" %>
+    <%= button_to "Eliminar", @atencion, method: :delete, class: "boton boton--peligro",
+          form: { data: { turbo_confirm: "¿Seguro que deseas eliminar esta atención?" } } %>
+  <% end %>
+  <%= link_to "Volver al listado", atenciones_path, class: "boton boton--secundario" %>
+</div>

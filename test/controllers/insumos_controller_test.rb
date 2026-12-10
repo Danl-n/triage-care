@@ -3,7 +3,7 @@ require "test_helper"
 class InsumosControllerTest < ActionDispatch::IntegrationTest
   setup do
     @insumo = insumos(:sutura)
-    sign_in_as users(:one)
+    sign_in_as users(:admin)
   end
 
   test "lista, muestra y abre los formularios" do

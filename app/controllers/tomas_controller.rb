@@ -1,6 +1,7 @@
 # Las tomas son un registro clínico: no se editan ni se borran. Si hubo un error,
 # se registra una toma nueva. Por eso solo hay new, create y show (ver config/routes.rb).
 class TomasController < ApplicationController
+  requiere_permiso "tomas:crear", only: %i[ new create ]
   before_action :set_atencion
 
   def show

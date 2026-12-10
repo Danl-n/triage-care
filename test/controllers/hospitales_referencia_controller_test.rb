@@ -3,7 +3,7 @@ require "test_helper"
 class HospitalesReferenciaControllerTest < ActionDispatch::IntegrationTest
   setup do
     @hospital_referencia = hospitales_referencia(:norte)
-    sign_in_as users(:one)
+    sign_in_as users(:admin)
   end
 
   test "lista, muestra y abre los formularios" do

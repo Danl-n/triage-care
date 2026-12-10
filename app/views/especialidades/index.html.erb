@@ -2,7 +2,9 @@
 
 <h1>Especialidades</h1>
 
-<p><%= link_to "Nueva especialidad", new_especialidad_path %></p>
+<% if puede?("catalogos:gestionar") %>
+  <p><%= link_to "Nueva especialidad", new_especialidad_path, class: "boton" %></p>
+<% end %>
 
 <table>
   <thead>
@@ -17,7 +19,7 @@
         <td><%= especialidad.nombre %></td>
         <td>
           <%= link_to "Ver", especialidad %>
-          <%= link_to "Editar", edit_especialidad_path(especialidad) %>
+          <%= link_to "Editar", edit_especialidad_path(especialidad) if puede?("catalogos:gestionar") %>
         </td>
       </tr>
     <% end %>

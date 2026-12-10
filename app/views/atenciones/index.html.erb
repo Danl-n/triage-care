@@ -2,7 +2,9 @@
 
 <h1>Atenciones</h1>
 
-<p><%= link_to "Nueva atención", new_atencion_path %></p>
+<% if puede?("atenciones:crear") %>
+  <p><%= link_to "Nueva atención", new_atencion_path, class: "boton" %></p>
+<% end %>
 
 <table>
   <thead>
@@ -23,7 +25,7 @@
         <td><%= texto_enum(Atencion, :estado, atencion.estado) %></td>
         <td>
           <%= link_to "Ver", atencion %>
-          <%= link_to "Editar", edit_atencion_path(atencion) %>
+          <%= link_to "Editar", edit_atencion_path(atencion) if puede?("atenciones:crear") %>
         </td>
       </tr>
     <% end %>

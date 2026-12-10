@@ -7,10 +7,11 @@
   <%= link_to @canton.provincia.nombre, @canton.provincia %>
 </p>
 
-<p>
-  <%= link_to "Editar", edit_canton_path(@canton) %> |
-  <%= link_to "Volver al listado", cantones_path %>
-</p>
-
-<%= button_to "Eliminar", @canton, method: :delete,
-      form: { data: { turbo_confirm: "¿Seguro que deseas eliminar este cantón?" } } %>
+<div class="acciones">
+  <% if puede?("catalogos:gestionar") %>
+    <%= link_to "Editar", edit_canton_path(@canton), class: "boton" %>
+    <%= button_to "Eliminar", @canton, method: :delete, class: "boton boton--peligro",
+          form: { data: { turbo_confirm: "¿Seguro que deseas eliminar este cantón?" } } %>
+  <% end %>
+  <%= link_to "Volver al listado", cantones_path, class: "boton boton--secundario" %>
+</div>

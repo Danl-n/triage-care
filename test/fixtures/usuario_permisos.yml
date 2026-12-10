@@ -1,0 +1,4 @@
+# Permiso especial del médico coordinador.
+coordinador_motivos_consulta:
+  user: coordinador
+  permiso: motivos_consulta_gestionar

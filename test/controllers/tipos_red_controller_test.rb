@@ -3,7 +3,7 @@ require "test_helper"
 class TiposRedControllerTest < ActionDispatch::IntegrationTest
   setup do
     @tipo_red = tipos_red(:privada)
-    sign_in_as users(:one)
+    sign_in_as users(:admin)
   end
 
   test "lista, muestra y abre los formularios" do

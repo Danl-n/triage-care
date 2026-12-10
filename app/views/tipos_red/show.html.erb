@@ -11,10 +11,11 @@
   <% end %>
 </ul>
 
-<p>
-  <%= link_to "Editar", edit_tipo_red_path(@tipo_red) %> |
-  <%= link_to "Volver al listado", tipos_red_path %>
-</p>
-
-<%= button_to "Eliminar", @tipo_red, method: :delete,
-      form: { data: { turbo_confirm: "¿Seguro que deseas eliminar este tipo de red?" } } %>
+<div class="acciones">
+  <% if puede?("catalogos:gestionar") %>
+    <%= link_to "Editar", edit_tipo_red_path(@tipo_red), class: "boton" %>
+    <%= button_to "Eliminar", @tipo_red, method: :delete, class: "boton boton--peligro",
+          form: { data: { turbo_confirm: "¿Seguro que deseas eliminar este tipo de red?" } } %>
+  <% end %>
+  <%= link_to "Volver al listado", tipos_red_path, class: "boton boton--secundario" %>
+</div>

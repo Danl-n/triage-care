@@ -46,6 +46,15 @@ es:
       toma:
         one: Toma de signos
         other: Tomas de signos
+      user:
+        one: Usuario
+        other: Usuarios
+      rol:
+        one: Rol
+        other: Roles
+      permiso:
+        one: Permiso
+        other: Permisos
 
     attributes:
       provincia:
@@ -68,6 +77,8 @@ es:
         especialidad: Especialidad
         especialidad_id: Especialidad
         turnos: turnos
+        usuario: Usuario
+        usuario_id: Usuario del sistema
       turno:
         medico: Médico
         medico_id: Médico
@@ -153,6 +164,23 @@ es:
         espera_maxima_hasta: Espera máxima hasta
         proxima_toma: Próxima toma
         alerta_deterioro: Alerta de deterioro
+      user:
+        email_address: Correo electrónico
+        password: Contraseña
+        password_confirmation: Confirmación de la contraseña
+        rol: Rol
+        rol_id: Rol
+        permisos_especiales: Permisos especiales
+        tomas_registradas: tomas registradas
+      rol:
+        nombre: Nombre
+        descripcion: Descripción
+        users: usuarios
+      permiso:
+        codigo: Código
+        descripcion: Descripción
+        rol_permisos: roles
+        usuario_permisos: usuarios
 
     errors:
       messages:

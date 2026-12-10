@@ -1,4 +1,5 @@
 class MotivosConsultaController < ApplicationController
+  requiere_permiso "motivos_consulta:gestionar", only: %i[ new create edit update destroy ]
   FILAS_VACIAS_DE_INSUMOS = 3
 
   before_action :set_motivo_consulta, only: %i[ show edit update destroy ]

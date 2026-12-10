@@ -1,0 +1,7 @@
+# Los roles y sus permisos salen de la misma matriz que usan los seeds (db/seeds/roles_permisos.yml):
+# así las pruebas de autorización verifican la matriz real y no una copia.
+<% YAML.load_file(Rails.root.join("db/seeds/roles_permisos.yml"))["roles"].each do |clave, rol| %>
+<%= clave %>:
+  nombre: <%= rol["nombre"] %>
+  descripcion: <%= rol["descripcion"] %>
+<% end %>

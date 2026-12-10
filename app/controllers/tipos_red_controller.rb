@@ -1,4 +1,5 @@
 class TiposRedController < ApplicationController
+  requiere_permiso "catalogos:gestionar", only: %i[ new create edit update destroy ]
   before_action :set_tipo_red, only: %i[ show edit update destroy ]
 
   def index

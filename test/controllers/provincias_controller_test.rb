@@ -3,7 +3,7 @@ require "test_helper"
 class ProvinciasControllerTest < ActionDispatch::IntegrationTest
   setup do
     @provincia = provincias(:pichincha)
-    sign_in_as users(:one)
+    sign_in_as users(:admin)
   end
 
   test "exige iniciar sesión" do

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_23_235054) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_140005) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -84,8 +84,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_23_235054) do
     t.bigint "especialidad_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "usuario_id"
     t.index ["cedula"], name: "index_medicos_on_cedula", unique: true
     t.index ["especialidad_id"], name: "index_medicos_on_especialidad_id"
+    t.index ["usuario_id"], name: "index_medicos_on_usuario_id", unique: true
   end
 
   create_table "motivos_consulta", force: :cascade do |t|
@@ -131,6 +133,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_23_235054) do
     t.check_constraint "sexo::text = ANY (ARRAY['masculino'::character varying, 'femenino'::character varying]::text[])", name: "pacientes_sexo_valido"
   end
 
+  create_table "permisos", force: :cascade do |t|
+    t.string "codigo", null: false
+    t.string "descripcion", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["codigo"], name: "index_permisos_on_codigo", unique: true
+    t.check_constraint "codigo::text ~ '^[a-z_]+:[a-z_]+$'::text", name: "permisos_codigo_recurso_accion"
+  end
+
   create_table "provincias", force: :cascade do |t|
     t.string "codigo", limit: 2, null: false
     t.string "nombre", null: false
@@ -147,6 +158,24 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_23_235054) do
     t.datetime "updated_at", null: false
     t.index ["nombre"], name: "index_quirofanos_on_nombre", unique: true
     t.check_constraint "estado::text = ANY (ARRAY['disponible'::character varying, 'ocupado'::character varying, 'mantenimiento'::character varying]::text[])", name: "quirofanos_estado_valido"
+  end
+
+  create_table "rol_permisos", force: :cascade do |t|
+    t.bigint "rol_id", null: false
+    t.bigint "permiso_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["permiso_id"], name: "index_rol_permisos_on_permiso_id"
+    t.index ["rol_id", "permiso_id"], name: "index_rol_permisos_on_rol_id_and_permiso_id", unique: true
+    t.index ["rol_id"], name: "index_rol_permisos_on_rol_id"
+  end
+
+  create_table "roles", force: :cascade do |t|
+    t.string "nombre", null: false
+    t.string "descripcion"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["nombre"], name: "index_roles_on_nombre", unique: true
   end
 
   create_table "sessions", force: :cascade do |t|
@@ -223,7 +252,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_23_235054) do
     t.string "password_digest", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "rol_id", null: false
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
+    t.index ["rol_id"], name: "index_users_on_rol_id"
+  end
+
+  create_table "usuario_permisos", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "permiso_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["permiso_id"], name: "index_usuario_permisos_on_permiso_id"
+    t.index ["user_id", "permiso_id"], name: "index_usuario_permisos_on_user_id_and_permiso_id", unique: true
+    t.index ["user_id"], name: "index_usuario_permisos_on_user_id"
   end
 
   add_foreign_key "atenciones", "motivos_consulta"
@@ -233,11 +274,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_23_235054) do
   add_foreign_key "insumos_requeridos", "insumos"
   add_foreign_key "insumos_requeridos", "motivos_consulta"
   add_foreign_key "medicos", "especialidades"
+  add_foreign_key "medicos", "users", column: "usuario_id"
   add_foreign_key "motivos_consulta", "especialidades"
   add_foreign_key "pacientes", "cantones"
+  add_foreign_key "rol_permisos", "permisos"
+  add_foreign_key "rol_permisos", "roles"
   add_foreign_key "sessions", "users"
   add_foreign_key "tomas", "atenciones"
   add_foreign_key "tomas", "niveles_riesgo"
   add_foreign_key "tomas", "users", column: "registrada_por_id"
   add_foreign_key "turnos", "medicos"
+  add_foreign_key "users", "roles"
+  add_foreign_key "usuario_permisos", "permisos"
+  add_foreign_key "usuario_permisos", "users"
 end

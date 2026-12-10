@@ -1,4 +1,5 @@
 class ProvinciasController < ApplicationController
+  requiere_permiso "catalogos:gestionar", only: %i[ new create edit update destroy ]
   before_action :set_provincia, only: %i[ show edit update destroy cantones ]
 
   def index

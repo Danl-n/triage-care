@@ -2,7 +2,9 @@
 
 <h1>Cantones</h1>
 
-<p><%= link_to "Nuevo cantón", new_canton_path %></p>
+<% if puede?("catalogos:gestionar") %>
+  <p><%= link_to "Nuevo cantón", new_canton_path, class: "boton" %></p>
+<% end %>
 
 <table>
   <thead>
@@ -19,7 +21,7 @@
         <td><%= canton.nombre %></td>
         <td>
           <%= link_to "Ver", canton %>
-          <%= link_to "Editar", edit_canton_path(canton) %>
+          <%= link_to "Editar", edit_canton_path(canton) if puede?("catalogos:gestionar") %>
         </td>
       </tr>
     <% end %>

@@ -2,7 +2,9 @@
 
 <h1>Tipos de red</h1>
 
-<p><%= link_to "Nuevo tipo de red", new_tipo_red_path %></p>
+<% if puede?("catalogos:gestionar") %>
+  <p><%= link_to "Nuevo tipo de red", new_tipo_red_path, class: "boton" %></p>
+<% end %>
 
 <table>
   <thead>
@@ -19,7 +21,7 @@
         <td><%= tipo_red.descripcion %></td>
         <td>
           <%= link_to "Ver", tipo_red %>
-          <%= link_to "Editar", edit_tipo_red_path(tipo_red) %>
+          <%= link_to "Editar", edit_tipo_red_path(tipo_red) if puede?("catalogos:gestionar") %>
         </td>
       </tr>
     <% end %>

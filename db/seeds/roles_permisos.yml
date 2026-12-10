@@ -1,0 +1,49 @@
+# Matriz de roles y permisos de TriageCare. Es la ÚNICA fuente: la leen db/seeds.rb y los
+# fixtures de las pruebas (test/fixtures/permisos.yml y rol_permisos.yml).
+# Leer (index y show) no necesita permiso: basta con iniciar sesión.
+
+permisos:
+  usuarios:gestionar: Gestionar usuarios, su rol y sus permisos especiales
+  catalogos:gestionar: Gestionar provincias, cantones, especialidades, médicos, tipos de red y hospitales
+  niveles_riesgo:gestionar: Editar los tiempos de los niveles de riesgo
+  configuracion:gestionar: Cambiar la hora simulada del sistema
+  turnos:gestionar: Gestionar los turnos de los médicos
+  quirofanos:gestionar: Gestionar quirófanos
+  insumos:gestionar: Gestionar insumos y su stock
+  motivos_consulta:gestionar: Gestionar motivos de consulta (permiso especial del médico coordinador)
+  pacientes:crear: Registrar pacientes
+  pacientes:editar: Editar y eliminar pacientes
+  atenciones:crear: Registrar y corregir atenciones
+  tomas:crear: Registrar tomas de signos vitales
+  planes:confirmar: Confirmar el plan de atención propuesto
+  atenciones:derivar: Derivar una atención a un hospital de referencia
+  atenciones:cerrar: Cerrar una atención en curso
+
+roles:
+  administrador:
+    nombre: Administrador
+    descripcion: Gestiona usuarios, catálogos, recursos y configuración
+    permisos:
+      - usuarios:gestionar
+      - catalogos:gestionar
+      - niveles_riesgo:gestionar
+      - configuracion:gestionar
+      - turnos:gestionar
+      - quirofanos:gestionar
+      - insumos:gestionar
+  enfermero:
+    nombre: Enfermero
+    descripcion: Registra pacientes, atenciones y tomas de signos
+    permisos:
+      - pacientes:crear
+      - pacientes:editar
+      - atenciones:crear
+      - tomas:crear
+  medico:
+    nombre: Médico
+    descripcion: Registra tomas, confirma planes, deriva y cierra atenciones
+    permisos:
+      - tomas:crear
+      - planes:confirmar
+      - atenciones:derivar
+      - atenciones:cerrar

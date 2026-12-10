@@ -9,7 +9,9 @@
   </small>
 </p>
 
-<p><%= link_to "Nueva atención", new_atencion_path %></p>
+<% if puede?("atenciones:crear") %>
+  <p><%= link_to "Nueva atención", new_atencion_path, class: "boton" %></p>
+<% end %>
 
 <% if @sin_valorar.any? %>
   <h2>Pendientes de primera toma (<%= @sin_valorar.size %>)</h2>
@@ -29,7 +31,7 @@
           <td><%= fecha_hora(atencion.hora_llegada) %></td>
           <td><%= atencion.paciente.cedula_y_nombre %></td>
           <td><%= atencion.motivo_consulta.nombre %></td>
-          <td><%= link_to "Tomar signos", new_atencion_toma_path(atencion) %></td>
+          <td><%= link_to "Tomar signos", new_atencion_toma_path(atencion) if puede?("tomas:crear") %></td>
         </tr>
       <% end %>
     </tbody>
@@ -77,7 +79,7 @@
           </td>
           <td>
             <%= link_to "Ver", atencion %>
-            <%= link_to "Nueva toma", new_atencion_toma_path(atencion) %>
+            <%= link_to "Nueva toma", new_atencion_toma_path(atencion) if puede?("tomas:crear") %>
           </td>
         </tr>
       <% end %>

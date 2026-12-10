@@ -1,4 +1,5 @@
 class MedicosController < ApplicationController
+  requiere_permiso "catalogos:gestionar", only: %i[ new create edit update destroy ]
   before_action :set_medico, only: %i[ show edit update destroy ]
 
   def index
@@ -48,6 +49,6 @@ class MedicosController < ApplicationController
     end
 
     def medico_params
-      params.expect(medico: [ :cedula, :nombres, :apellidos, :especialidad_id ])
+      params.expect(medico: [ :cedula, :nombres, :apellidos, :especialidad_id, :usuario_id ])
     end
 end

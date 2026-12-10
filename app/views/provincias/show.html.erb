@@ -14,10 +14,11 @@
   <% end %>
 </ul>
 
-<p>
-  <%= link_to "Editar", edit_provincia_path(@provincia) %> |
-  <%= link_to "Volver al listado", provincias_path %>
-</p>
-
-<%= button_to "Eliminar", @provincia, method: :delete,
-      form: { data: { turbo_confirm: "¿Seguro que deseas eliminar esta provincia?" } } %>
+<div class="acciones">
+  <% if puede?("catalogos:gestionar") %>
+    <%= link_to "Editar", edit_provincia_path(@provincia), class: "boton" %>
+    <%= button_to "Eliminar", @provincia, method: :delete, class: "boton boton--peligro",
+          form: { data: { turbo_confirm: "¿Seguro que deseas eliminar esta provincia?" } } %>
+  <% end %>
+  <%= link_to "Volver al listado", provincias_path, class: "boton boton--secundario" %>
+</div>

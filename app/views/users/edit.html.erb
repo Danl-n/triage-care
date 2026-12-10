@@ -1,0 +1,7 @@
+<% content_for :title, "Editar usuario" %>
+
+<h1>Editar usuario</h1>
+
+<%= render "form", user: @user %>
+
+<p><%= link_to "Ver", @user %> | <%= link_to "Volver al listado", users_path %></p>

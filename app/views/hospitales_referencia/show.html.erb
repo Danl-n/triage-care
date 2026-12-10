@@ -8,10 +8,11 @@
 </p>
 <p><strong><%= HospitalReferencia.human_attribute_name(:telefono) %>:</strong> <%= @hospital_referencia.telefono %></p>
 
-<p>
-  <%= link_to "Editar", edit_hospital_referencia_path(@hospital_referencia) %> |
-  <%= link_to "Volver al listado", hospitales_referencia_path %>
-</p>
-
-<%= button_to "Eliminar", @hospital_referencia, method: :delete,
-      form: { data: { turbo_confirm: "¿Seguro que deseas eliminar este hospital?" } } %>
+<div class="acciones">
+  <% if puede?("catalogos:gestionar") %>
+    <%= link_to "Editar", edit_hospital_referencia_path(@hospital_referencia), class: "boton" %>
+    <%= button_to "Eliminar", @hospital_referencia, method: :delete, class: "boton boton--peligro",
+          form: { data: { turbo_confirm: "¿Seguro que deseas eliminar este hospital?" } } %>
+  <% end %>
+  <%= link_to "Volver al listado", hospitales_referencia_path, class: "boton boton--secundario" %>
+</div>

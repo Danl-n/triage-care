@@ -11,7 +11,7 @@ class TomaTest < ActiveSupport::TestCase
   }.freeze
 
   def toma_valida(**cambios)
-    Toma.new({ atencion: atenciones(:valentina_en_espera), registrada_por: users(:one),
+    Toma.new({ atencion: atenciones(:valentina_en_espera), registrada_por: users(:enfermero),
                frecuencia_respiratoria: 18, spo2: 97, con_oxigeno: false, presion_sistolica: 120,
                pulso: 80, conciencia: "A", temperatura: 36.8 }.merge(cambios))
   end

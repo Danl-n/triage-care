@@ -71,7 +71,7 @@ class AtencionTest < ActiveSupport::TestCase
 
   test "ultima_toma es la más reciente también cuando se precarga con includes" do
     atencion = atenciones(:valentina_en_espera)
-    segunda = atencion.tomas.new(SignosDePrueba::EJEMPLO_2.to_h.merge(registrada_por: users(:one)))
+    segunda = atencion.tomas.new(SignosDePrueba::EJEMPLO_2.to_h.merge(registrada_por: users(:enfermero)))
     Triage::ValoradorToma.new.valorar(segunda).save!
 
     assert_equal segunda, Atencion.includes(:ultima_toma).find(atencion.id).ultima_toma

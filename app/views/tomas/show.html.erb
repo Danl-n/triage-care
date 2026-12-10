@@ -58,6 +58,6 @@
 <p>
   <%= link_to "Volver a la atención", @atencion %>
   <% if @atencion.abierta? %>
-    | <%= link_to "Nueva toma de signos", new_atencion_toma_path(@atencion) %>
+    <% if puede?("tomas:crear") %>| <%= link_to "Nueva toma de signos", new_atencion_toma_path(@atencion) %><% end %>
   <% end %>
 </p>

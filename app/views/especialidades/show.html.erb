@@ -9,10 +9,11 @@
   <% end %>
 </ul>
 
-<p>
-  <%= link_to "Editar", edit_especialidad_path(@especialidad) %> |
-  <%= link_to "Volver al listado", especialidades_path %>
-</p>
-
-<%= button_to "Eliminar", @especialidad, method: :delete,
-      form: { data: { turbo_confirm: "¿Seguro que deseas eliminar esta especialidad?" } } %>
+<div class="acciones">
+  <% if puede?("catalogos:gestionar") %>
+    <%= link_to "Editar", edit_especialidad_path(@especialidad), class: "boton" %>
+    <%= button_to "Eliminar", @especialidad, method: :delete, class: "boton boton--peligro",
+          form: { data: { turbo_confirm: "¿Seguro que deseas eliminar esta especialidad?" } } %>
+  <% end %>
+  <%= link_to "Volver al listado", especialidades_path, class: "boton boton--secundario" %>
+</div>

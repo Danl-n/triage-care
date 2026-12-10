@@ -8,7 +8,7 @@ class PanelControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "muestra el panel con sesión iniciada" do
-    sign_in_as users(:one)
+    sign_in_as users(:admin)
 
     get root_path
 

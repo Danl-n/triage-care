@@ -3,7 +3,7 @@ require "test_helper"
 class AtencionesControllerTest < ActionDispatch::IntegrationTest
   setup do
     @atencion = atenciones(:valentina_en_espera)
-    sign_in_as users(:one)
+    sign_in_as users(:enfermero)
   end
 
   def datos_validos(**cambios)

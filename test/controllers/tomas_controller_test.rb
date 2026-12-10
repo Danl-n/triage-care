@@ -3,7 +3,7 @@ require "test_helper"
 class TomasControllerTest < ActionDispatch::IntegrationTest
   setup do
     @atencion = atenciones(:valentina_en_espera)
-    sign_in_as users(:one)
+    sign_in_as users(:enfermero)
   end
 
   # Signos del ejemplo 1 del enunciado: NEWS2 = 7 → Alto.
@@ -34,7 +34,7 @@ class TomasControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to atencion_toma_path(@atencion, toma)
     assert_equal 7, toma.puntaje_total
     assert_equal niveles_riesgo(:alto), toma.nivel_riesgo
-    assert_equal users(:one), toma.registrada_por
+    assert_equal users(:enfermero), toma.registrada_por
     assert toma.alerta_deterioro, "sube de 3 (toma anterior) a 7"
 
     follow_redirect!

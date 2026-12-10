@@ -3,7 +3,7 @@ require "test_helper"
 class NivelesRiesgoControllerTest < ActionDispatch::IntegrationTest
   setup do
     @nivel_riesgo = niveles_riesgo(:alto)
-    sign_in_as users(:one)
+    sign_in_as users(:admin)
   end
 
   test "lista, muestra y abre el formulario de edición" do

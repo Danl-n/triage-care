@@ -10,10 +10,11 @@
   <%= @paciente.canton.nombre %>, <%= @paciente.canton.provincia.nombre %>
 </p>
 
-<p>
-  <%= link_to "Editar", edit_paciente_path(@paciente) %> |
-  <%= link_to "Volver al listado", pacientes_path %>
-</p>
-
-<%= button_to "Eliminar", @paciente, method: :delete,
-      form: { data: { turbo_confirm: "¿Seguro que deseas eliminar este paciente?" } } %>
+<div class="acciones">
+  <% if puede?("pacientes:editar") %>
+    <%= link_to "Editar", edit_paciente_path(@paciente), class: "boton" %>
+    <%= button_to "Eliminar", @paciente, method: :delete, class: "boton boton--peligro",
+          form: { data: { turbo_confirm: "¿Seguro que deseas eliminar este paciente?" } } %>
+  <% end %>
+  <%= link_to "Volver al listado", pacientes_path, class: "boton boton--secundario" %>
+</div>

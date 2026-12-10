@@ -25,4 +25,6 @@ ActiveSupport::Inflector.inflections(:en) do |inflect|
   inflect.irregular "provincia", "provincias"
   inflect.irregular "insumo_requerido", "insumos_requeridos"
   inflect.irregular "atencion", "atenciones"
+  inflect.irregular "rol", "roles"
+  inflect.irregular "permiso_especial", "permisos_especiales"
 end
