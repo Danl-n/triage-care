@@ -1,0 +1,42 @@
+<%# Menú lateral. Todos los roles consultan; "Usuarios" solo aparece con su permiso (la seguridad
+    real está en los controladores, aquí solo se oculta). %>
+<nav class="layout__menu menu" aria-label="Menú principal">
+  <div class="menu__grupo">
+    <p class="menu__titulo">Triaje</p>
+    <%= enlace_menu "Dashboard", root_path %>
+    <%= enlace_menu "Cola priorizada", cola_path %>
+    <%= enlace_menu "Atenciones", atenciones_path %>
+    <%= enlace_menu "Pacientes", pacientes_path %>
+  </div>
+
+  <div class="menu__grupo">
+    <p class="menu__titulo">Personal y recursos</p>
+    <%= enlace_menu "Especialidades", especialidades_path %>
+    <%= enlace_menu "Médicos", medicos_path %>
+    <%= enlace_menu "Turnos", turnos_path %>
+    <%= enlace_menu "Quirófanos", quirofanos_path %>
+    <%= enlace_menu "Insumos", insumos_path %>
+    <%= enlace_menu "Motivos de consulta", motivos_consulta_path %>
+  </div>
+
+  <div class="menu__grupo">
+    <p class="menu__titulo">Derivación y riesgo</p>
+    <%= enlace_menu "Tipos de red", tipos_red_path %>
+    <%= enlace_menu "Hospitales de referencia", hospitales_referencia_path %>
+    <%= enlace_menu "Niveles de riesgo y hora", niveles_riesgo_path %>
+  </div>
+
+  <div class="menu__grupo">
+    <p class="menu__titulo">Ubicación</p>
+    <%= enlace_menu "Provincias", provincias_path %>
+    <%= enlace_menu "Cantones", cantones_path %>
+  </div>
+
+  <% if puede?("usuarios:gestionar") %>
+    <div class="menu__grupo">
+      <p class="menu__titulo">Seguridad</p>
+      <%= enlace_menu "Usuarios", users_path %>
+      <%= enlace_menu "Roles y permisos", roles_path %>
+    </div>
+  <% end %>
+</nav>

@@ -4,7 +4,7 @@
 
 <p><small>Los 4 niveles vienen cargados por seed. Solo se pueden editar sus tiempos.</small></p>
 
-<table>
+<table class="tabla">
   <thead>
     <tr>
       <th><%= NivelRiesgo.human_attribute_name(:prioridad) %></th>
@@ -46,12 +46,12 @@
   </p>
 
   <% if puede?("configuracion:gestionar") %>
-    <%= form_with(model: @configuracion, url: configuracion_path, method: :patch) do |form| %>
+    <%= form_with(model: @configuracion, url: configuracion_path, method: :patch, class: "formulario") do |form| %>
       <div class="campo">
         <%= form.label :hora_simulada %>
         <%= form.datetime_field :hora_simulada %>
       </div>
-      <%= form.submit "Guardar hora simulada" %>
+      <%= form.submit "Guardar hora simulada", class: "boton" %>
     <% end %>
 
     <% if @configuracion.hora_simulada? %>

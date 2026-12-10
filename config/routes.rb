@@ -1,7 +1,7 @@
 Rails.application.routes.draw do
   resource :session, only: %i[ new create destroy ]
 
-  root "panel#index"
+  root "dashboard#index"
 
   # Usuarios, roles y permisos (solo el administrador). El modelo es User; la URL, /usuarios.
   resources :users, path: "usuarios"

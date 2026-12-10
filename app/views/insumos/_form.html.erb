@@ -1,4 +1,4 @@
-<%= form_with(model: insumo) do |form| %>
+<%= form_with(model: insumo, class: "formulario") do |form| %>
   <%= render "shared/errores", registro: insumo %>
 
   <div class="campo">
@@ -16,5 +16,5 @@
     <%= form.number_field :stock_disponible, min: 0, step: 1 %>
   </div>
 
-  <%= form.submit "Guardar" %>
+  <%= form.submit "Guardar", class: "boton" %>
 <% end %>

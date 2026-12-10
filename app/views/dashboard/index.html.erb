@@ -1,0 +1,96 @@
+<% content_for :title, "Dashboard | TriageCare" %>
+
+<h1>Dashboard</h1>
+
+<%# Indicadores: pacientes en espera por nivel de riesgo (colores por nivel). %>
+<section class="indicadores" aria-label="Pacientes en espera por nivel">
+  <% @niveles.each do |nivel| %>
+    <div class="indicador indicador--<%= nivel.nombre.parameterize %>">
+      <span class="indicador__valor"><%= @por_nivel.fetch(nivel, 0) %></span>
+      <span class="indicador__etiqueta"><%= nivel.nombre %></span>
+    </div>
+  <% end %>
+  <div class="indicador">
+    <span class="indicador__valor"><%= @cola.sin_valorar.size %></span>
+    <span class="indicador__etiqueta">Sin primera toma</span>
+  </div>
+</section>
+
+<div class="paneles">
+  <section class="tarjeta">
+    <h2 class="tarjeta__titulo">Esperas excedidas (<%= @esperas_excedidas.size %>)</h2>
+    <% if @esperas_excedidas.empty? %>
+      <p>Ningún paciente superó su espera máxima.</p>
+    <% else %>
+      <table class="tabla">
+        <thead><tr><th>Paciente</th><th>Nivel</th><th>Excedida</th></tr></thead>
+        <tbody>
+          <% @esperas_excedidas.each do |atencion| %>
+            <tr>
+              <td><%= link_to atencion.paciente.nombre_completo, atencion_plan_path(atencion) %></td>
+              <td><%= etiqueta_nivel(atencion.nivel_riesgo) %></td>
+              <td><%= @cola.priorizador.minutos_excedidos(atencion) %> min</td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% end %>
+  </section>
+
+  <section class="tarjeta">
+    <h2 class="tarjeta__titulo">Alertas de deterioro (<%= @deterioros.size %>)</h2>
+    <% if @deterioros.empty? %>
+      <p>Sin alertas: ningún NEWS2 subió 2 o más puntos.</p>
+    <% else %>
+      <table class="tabla">
+        <thead><tr><th>Paciente</th><th>NEWS2</th><th>Nivel</th></tr></thead>
+        <tbody>
+          <% @deterioros.each do |atencion| %>
+            <tr>
+              <td><%= link_to atencion.paciente.nombre_completo, atencion %></td>
+              <td><%= atencion.ultima_toma.puntaje_total %></td>
+              <td><%= etiqueta_nivel(atencion.nivel_riesgo) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% end %>
+  </section>
+
+  <section class="tarjeta">
+    <h2 class="tarjeta__titulo">Derivaciones recomendadas (<%= @derivaciones.size %>)</h2>
+    <% if @derivaciones.empty? %>
+      <p>No hay derivaciones recomendadas.</p>
+    <% else %>
+      <ul class="lista">
+        <% @derivaciones.each do |plan| %>
+          <li class="lista__item">
+            <%= link_to plan.atencion.paciente.nombre_completo, atencion_plan_path(plan.atencion) %>
+            <%= etiqueta_nivel(plan.atencion.nivel_riesgo) %>
+            <small><%= plan.razon %></small>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+  </section>
+
+  <section class="tarjeta">
+    <h2 class="tarjeta__titulo">Atenciones en curso (<%= @en_curso.size %>)</h2>
+    <% if @en_curso.empty? %>
+      <p>No hay atenciones en curso.</p>
+    <% else %>
+      <table class="tabla">
+        <thead><tr><th>Paciente</th><th>Especialista</th><th>Fin estimado</th></tr></thead>
+        <tbody>
+          <% @en_curso.each do |atencion| %>
+            <tr>
+              <td><%= link_to atencion.paciente.nombre_completo, atencion_plan_path(atencion) %></td>
+              <td><%= atencion.plan_atencion&.especialista&.nombre_completo %></td>
+              <td><%= hora(atencion.plan_atencion&.fin_estimado) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% end %>
+  </section>
+</div>

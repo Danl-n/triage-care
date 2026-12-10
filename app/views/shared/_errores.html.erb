@@ -1,6 +1,6 @@
 <% if registro.errors.any? %>
-  <div class="errores" role="alert">
-    <h2>No se pudo guardar (<%= pluralize(registro.errors.count, "error", plural: "errores") %>):</h2>
+  <div class="aviso aviso--error" role="alert">
+    <p class="aviso__titulo">No se pudo guardar (<%= pluralize(registro.errors.count, "error", plural: "errores") %>):</p>
     <ul>
       <% registro.errors.full_messages.each do |mensaje| %>
         <li><%= mensaje %></li>

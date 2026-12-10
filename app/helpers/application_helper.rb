@@ -14,6 +14,13 @@ module ApplicationHelper
     end
   end
 
+  # Enlace del menú lateral; el de la página actual lleva el modificador BEM --activo.
+  def enlace_menu(texto, ruta)
+    clases = [ "menu__enlace" ]
+    clases << "menu__enlace--activo" if current_page?(ruta)
+    link_to texto, ruta, class: clases
+  end
+
   def si_no(valor)
     valor ? "Sí" : "No"
   end

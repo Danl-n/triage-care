@@ -2,7 +2,7 @@
 
 <h1>Derivar la atención de <%= @atencion.paciente.nombre_completo %></h1>
 
-<%= form_with(model: @derivacion, url: atencion_derivacion_path(@atencion)) do |form| %>
+<%= form_with(model: @derivacion, url: atencion_derivacion_path(@atencion), class: "formulario") do |form| %>
   <%= render "shared/errores", registro: @derivacion %>
 
   <%# Dropdown dependiente (el mismo controlador Stimulus de Provincia → Cantón): Tipo de red → Hospital. %>
@@ -30,7 +30,7 @@
     <%= form.text_area :motivo_derivacion, rows: 3 %>
   </div>
 
-  <%= form.submit "Derivar" %>
+  <%= form.submit "Derivar", class: "boton" %>
 <% end %>
 
 <p><%= link_to "Volver al plan", atencion_plan_path(@atencion) %></p>

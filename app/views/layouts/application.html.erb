@@ -19,23 +19,31 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
+  <%# Layout con CSS Grid: encabezado arriba, menú a la izquierda, contenido y pie (ver application.css). %>
+  <body class="<%= authenticated? ? "layout" : "layout layout--publico" %>">
     <% if authenticated? %>
-      <nav class="menu">
-        <%= link_to "TriageCare · Panel", root_path %>
-        <%= link_to "Cola priorizada", cola_path %>
-        <%= link_to "Usuarios", users_path if puede?("usuarios:gestionar") %>
-        <span class="usuario"><%= Current.user.email_address %> · <%= Current.user.rol.nombre %></span>
-        <%= button_to "Cerrar sesión", session_path, method: :delete %>
-      </nav>
+      <header class="layout__encabezado encabezado">
+        <%= link_to "TriageCare", root_path, class: "encabezado__marca" %>
+        <span class="encabezado__usuario">
+          <%= Current.user.email_address %>
+          <span class="etiqueta etiqueta--rol"><%= Current.user.rol.nombre %></span>
+        </span>
+        <%= button_to "Cerrar sesión", session_path, method: :delete, class: "boton boton--claro" %>
+      </header>
+
+      <%= render "layouts/menu" %>
     <% end %>
 
-    <% flash.each do |tipo, mensaje| %>
-      <p class="flash flash-<%= tipo %>"><%= mensaje %></p>
-    <% end %>
+    <main class="layout__contenido">
+      <% flash.each do |tipo, mensaje| %>
+        <p class="aviso <%= tipo.to_s == "notice" ? "aviso--exito" : "aviso--error" %>" role="status"><%= mensaje %></p>
+      <% end %>
 
-    <main>
       <%= yield %>
     </main>
+
+    <% if authenticated? %>
+      <footer class="layout__pie"><%= hora_del_sistema %></footer>
+    <% end %>
   </body>
 </html>

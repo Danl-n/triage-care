@@ -5,7 +5,7 @@
   </h2>
   <p><%= plan.razon %>.</p>
 
-  <table>
+  <table class="tabla">
     <thead>
       <tr><th>Recurso</th><th>Asignado</th><th>Disponible desde</th></tr>
     </thead>
@@ -36,7 +36,7 @@
   <% if plan.insumos_requeridos.empty? %>
     <p>El motivo de consulta no requiere insumos.</p>
   <% else %>
-    <table>
+    <table class="tabla">
       <thead>
         <tr><th>Insumo</th><th>Cantidad requerida</th><th>¿Alcanza?</th></tr>
       </thead>

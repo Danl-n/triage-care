@@ -10,12 +10,12 @@
 </p>
 
 <% if @toma.alerta_deterioro %>
-  <p class="alerta" role="alert">
+  <p class="aviso aviso--alerta" role="alert">
     <%= Toma.human_attribute_name(:alerta_deterioro) %>: el NEWS2 subió 2 o más puntos frente a la toma anterior.
   </p>
 <% end %>
 
-<table>
+<table class="tabla">
   <thead>
     <tr>
       <th>Parámetro</th>

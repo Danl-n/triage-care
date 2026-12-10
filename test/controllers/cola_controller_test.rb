@@ -54,7 +54,15 @@ class ColaControllerTest < ActionDispatch::IntegrationTest
     assert_match "No hay pacientes valorados en espera", response.body
   end
 
-  test "el panel enlaza a la cola priorizada" do
+  test "cada atención de la cola muestra la salida de su plan y enlaza a él" do
+    get cola_path
+
+    # Sin médicos de Medicina de Emergencias de turno, el plan de Valentina recomienda derivar.
+    assert_select "td .etiqueta--salida-derivar", "Recomendar derivación"
+    assert_select "a[href=?]", atencion_plan_path(atenciones(:valentina_en_espera))
+  end
+
+  test "el dashboard enlaza a la cola priorizada" do
     get root_path
 
     assert_select "a[href=?]", cola_path
