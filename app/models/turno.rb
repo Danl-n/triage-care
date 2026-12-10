@@ -15,6 +15,8 @@ class Turno < ApplicationRecord
   validate :sin_cruce_con_otros_turnos_del_medico
 
   scope :cronologicos, -> { order(:inicio) }
+  # Turnos que están en curso en ese momento (el inicio cuenta, el fin no).
+  scope :vigentes_en, ->(momento) { where("inicio <= :momento AND fin > :momento", momento: momento) }
 
   def especialidad_id
     super || medico&.especialidad_id

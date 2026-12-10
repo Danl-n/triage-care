@@ -11,7 +11,12 @@ class Configuracion < ApplicationRecord
   end
 
   def ahora
-    hora_simulada || Time.current
+    reloj.ahora
+  end
+
+  # Reloj real o simulado: los dos responden a #ahora (ver app/services/triage/reloj_*.rb).
+  def reloj
+    hora_simulada? ? Triage::RelojSimulado.new(hora_simulada) : Triage::RelojReal.new
   end
 
   def hora_simulada?

@@ -4,7 +4,9 @@ require "test_helper"
 # vigentes, la ocupación deducida de los planes en curso y el stock libre.
 class Triage::CargadorEstadoRecursosTest < ActiveSupport::TestCase
   setup do
-    @ahora = Time.zone.parse("2026-01-10 14:00") # dentro del turno diurno del fixture (07:00 a 19:00)
+    # Una hora después del inicio del turno diurno del fixture. Se calcula desde el fixture para no
+    # depender de la zona horaria (los fixtures guardan las horas en UTC).
+    @ahora = turnos(:diurno).inicio + 1.hour
   end
 
   def cargar
@@ -14,7 +16,7 @@ class Triage::CargadorEstadoRecursosTest < ActiveSupport::TestCase
   test "solo incluye los turnos vigentes a esa hora" do
     assert_equal [ medicos(:paredes) ], cargar.turnos.map(&:medico)
 
-    @ahora = Time.zone.parse("2026-01-10 20:00")
+    @ahora = turnos(:diurno).fin + 1.hour
     assert_empty cargar.turnos
   end
 
