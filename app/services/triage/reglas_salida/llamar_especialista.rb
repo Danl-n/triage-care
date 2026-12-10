@@ -10,7 +10,7 @@ module Triage
 
         def razon(contexto)
           especialista = contexto.especialista
-          "#{especialista.recurso.nombre_completo} está de llamada: llega en " \
+          "#{especialista.recurso.nombre_completo} está de llamada: disponible en " \
             "#{contexto.minutos_hasta(especialista.disponible_desde)} min"
         end
     end
