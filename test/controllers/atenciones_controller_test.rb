@@ -55,11 +55,13 @@ class AtencionesControllerTest < ActionDispatch::IntegrationTest
     assert_not Atencion.last.usa_escala_spo2_2?
   end
 
-  test "actualiza el estado de una atención" do
-    patch atencion_path(@atencion), params: { atencion: { estado: "finalizada" } }
+  test "el estado no se cambia desde el formulario: solo con el flujo del médico" do
+    patch atencion_path(@atencion), params: { atencion: { motivo_consulta_id: motivos_consulta(:herida).id,
+                                                         estado: "finalizada" } }
 
     assert_redirected_to atencion_path(@atencion)
-    assert @atencion.reload.finalizada?
+    assert @atencion.reload.en_espera?
+    assert_equal motivos_consulta(:herida), @atencion.motivo_consulta
   end
 
   test "elimina una atención sin tomas" do

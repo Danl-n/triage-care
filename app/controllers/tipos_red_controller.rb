@@ -1,6 +1,6 @@
 class TiposRedController < ApplicationController
   requiere_permiso "catalogos:gestionar", only: %i[ new create edit update destroy ]
-  before_action :set_tipo_red, only: %i[ show edit update destroy ]
+  before_action :set_tipo_red, only: %i[ show edit update destroy hospitales ]
 
   def index
     @tipos_red = TipoRed.order(:nombre)
@@ -41,6 +41,11 @@ class TiposRedController < ApplicationController
     else
       redirect_to @tipo_red, alert: @tipo_red.errors.full_messages.to_sentence, status: :see_other
     end
+  end
+
+  # GET /tipos_red/:id/hospitales — JSON para el dropdown dependiente Tipo de red → Hospital.
+  def hospitales
+    render json: @tipo_red.hospitales_referencia.order(:nombre).select(:id, :nombre)
   end
 
   private

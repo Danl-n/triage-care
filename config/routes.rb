@@ -12,6 +12,10 @@ Rails.application.routes.draw do
   # Las tomas cuelgan de su atención (/atenciones/:atencion_id/tomas) y no se editan ni se borran.
   resources :atenciones do
     resources :tomas, only: %i[ new create show ]
+    # Etapa 2: el plan (ver el tentativo y confirmarlo), la derivación y el cierre.
+    resource :plan, only: %i[ show create ], controller: "planes"
+    resource :derivacion, only: %i[ new create ], controller: "derivaciones"
+    resource :cierre, only: %i[ create ]
   end
 
   # Ubicación (dropdown dependiente Provincia → Cantón)
@@ -34,7 +38,9 @@ Rails.application.routes.draw do
   resources :motivos_consulta
 
   # Derivación
-  resources :tipos_red
+  resources :tipos_red do
+    get :hospitales, on: :member
+  end
   resources :hospitales_referencia
 
   # Los 4 niveles se crean por seed: solo se consultan y se editan.

@@ -1,0 +1,15 @@
+<section class="tarjeta">
+  <h2>Atención derivada</h2>
+
+  <dl class="datos">
+    <dt><%= PlanAtencion.human_attribute_name(:hospital_destino) %></dt>
+    <dd><%= derivacion.hospital_destino.nombre %> (<%= derivacion.hospital_destino.tipo_red.nombre %>)</dd>
+    <dt><%= PlanAtencion.human_attribute_name(:motivo_derivacion) %></dt><dd><%= derivacion.motivo_derivacion %></dd>
+    <dt><%= PlanAtencion.human_attribute_name(:confirmado_por) %></dt>
+    <dd><%= nombre_usuario(derivacion.confirmado_por) %> · <%= fecha_hora(derivacion.created_at) %></dd>
+  </dl>
+
+  <div class="acciones">
+    <%= link_to "Volver a la atención", @atencion, class: "boton boton--secundario" %>
+  </div>
+</section>

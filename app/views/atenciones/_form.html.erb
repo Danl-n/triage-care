@@ -18,10 +18,5 @@
     <%= form.datetime_field :hora_llegada %>
   </div>
 
-  <div class="campo">
-    <%= form.label :estado %>
-    <%= form.select :estado, opciones_enum(Atencion, :estado) %>
-  </div>
-
   <%= form.submit "Guardar" %>
 <% end %>

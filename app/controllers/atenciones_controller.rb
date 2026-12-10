@@ -50,7 +50,8 @@ class AtencionesController < ApplicationController
 
     # usa_escala_spo2_2 no se recibe del formulario: activarlo desde la interfaz
     # queda para otra entrega (por ahora se fija por seed o consola).
+    # El estado tampoco: cambia solo con el flujo del médico (confirmar, derivar y cerrar).
     def atencion_params
-      params.expect(atencion: [ :paciente_id, :motivo_consulta_id, :hora_llegada, :estado ])
+      params.expect(atencion: [ :paciente_id, :motivo_consulta_id, :hora_llegada ])
     end
 end

@@ -1,0 +1,28 @@
+<% content_for :title, "Plan de atención" %>
+<% paciente = @atencion.paciente %>
+
+<h1>Plan de atención</h1>
+
+<section class="tarjeta">
+  <p>
+    <strong><%= Atencion.human_attribute_name(:paciente) %>:</strong> <%= link_to paciente.cedula_y_nombre, @atencion %><br>
+    <strong><%= Atencion.human_attribute_name(:motivo_consulta) %>:</strong> <%= @atencion.motivo_consulta.nombre %>
+    (<%= @atencion.motivo_consulta.duracion_estimada_minutos %> min)<br>
+    <strong><%= Toma.human_attribute_name(:nivel_riesgo) %>:</strong> <%= etiqueta_nivel(@atencion.nivel_riesgo) %>
+    · <strong><%= Atencion.human_attribute_name(:estado) %>:</strong> <%= texto_enum(Atencion, :estado, @atencion.estado) %>
+  </p>
+</section>
+
+<% if @plan_guardado&.derivar? %>
+  <%= render "derivacion", derivacion: @plan_guardado %>
+<% elsif @plan_guardado %>
+  <%= render "confirmado", plan: @plan_guardado %>
+<% elsif @plan %>
+  <%= render "tentativo", plan: @plan %>
+<% elsif @atencion.en_espera? %>
+  <p class="aviso aviso--alerta">Registre la primera toma de signos: sin nivel de riesgo no se puede planificar.</p>
+<% else %>
+  <p class="aviso">La atención no tiene un plan registrado.</p>
+<% end %>
+
+<p class="pie-sistema"><%= hora_del_sistema %></p>

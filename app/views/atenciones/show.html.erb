@@ -8,6 +8,14 @@
 <p><strong><%= Atencion.human_attribute_name(:estado) %>:</strong> <%= texto_enum(Atencion, :estado, @atencion.estado) %></p>
 <p><strong>Escala de SpO2:</strong> <%= escala_spo2(@atencion) %></p>
 
+<div class="acciones">
+  <%= link_to "Plan de atención", atencion_plan_path(@atencion), class: "boton" %>
+  <% if @atencion.en_atencion? && puede?("atenciones:cerrar") %>
+    <%= button_to "Cerrar atención", atencion_cierre_path(@atencion), class: "boton boton--secundario",
+          form: { data: { turbo_confirm: "¿Cerrar la atención? Se liberan los recursos y se descuentan los insumos." } } %>
+  <% end %>
+</div>
+
 <h2>Historial de tomas de signos (<%= @tomas.size %>)</h2>
 
 <% if @atencion.abierta? %>

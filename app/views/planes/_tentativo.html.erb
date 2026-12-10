@@ -1,0 +1,75 @@
+<%# Plan TENTATIVO: se calcula al vuelo cada vez que se abre esta pantalla (no está guardado). %>
+<section class="tarjeta">
+  <h2>
+    Salida recomendada: <%= etiqueta_salida(plan.salida) %>
+  </h2>
+  <p><%= plan.razon %>.</p>
+
+  <table>
+    <thead>
+      <tr><th>Recurso</th><th>Asignado</th><th>Disponible desde</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Especialista (<%= @atencion.motivo_consulta.especialidad.nombre %>)</td>
+        <td><%= plan.especialista ? medico_asignado(plan.especialista) : "Sin especialista en turno" %></td>
+        <td><%= hora(plan.especialista&.disponible_desde) %></td>
+      </tr>
+      <% if @atencion.motivo_consulta.requiere_anestesista %>
+        <tr>
+          <td>Anestesista</td>
+          <td><%= plan.anestesista ? medico_asignado(plan.anestesista) : "Sin anestesista en turno" %></td>
+          <td><%= hora(plan.anestesista&.disponible_desde) %></td>
+        </tr>
+      <% end %>
+      <% if @atencion.motivo_consulta.requiere_quirofano %>
+        <tr>
+          <td>Quirófano</td>
+          <td><%= plan.quirofano ? plan.quirofano.recurso.nombre : "Sin quirófano operativo" %></td>
+          <td><%= hora(plan.quirofano&.disponible_desde) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <h3>Insumos</h3>
+  <% if plan.insumos_requeridos.empty? %>
+    <p>El motivo de consulta no requiere insumos.</p>
+  <% else %>
+    <table>
+      <thead>
+        <tr><th>Insumo</th><th>Cantidad requerida</th><th>¿Alcanza?</th></tr>
+      </thead>
+      <tbody>
+        <% plan.insumos_requeridos.each do |requerido| %>
+          <tr>
+            <td><%= requerido.insumo.nombre %></td>
+            <td><%= requerido.cantidad %> <%= requerido.insumo.unidad %></td>
+            <td><%= plan.insumos_faltantes.include?(requerido) ? "No" : "Sí" %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% end %>
+
+  <dl class="datos">
+    <dt>Inicio estimado</dt><dd><%= hora(plan.inicio).presence || "—" %></dd>
+    <dt>Fin estimado</dt><dd><%= hora(plan.fin).presence || "—" %></dd>
+    <dt>Límite de derivación</dt>
+    <dd><%= hora(plan.limite_derivacion_hasta) %> (<%= @atencion.nivel_riesgo.limite_derivacion_minutos %> min del nivel <%= @atencion.nivel_riesgo.nombre %>)</dd>
+  </dl>
+
+  <p><small>Plan tentativo: considera los recursos ya reservados para los pacientes más graves de la cola.</small></p>
+
+  <div class="acciones">
+    <% if !plan.derivar? && puede?("planes:confirmar") %>
+      <%= button_to "Confirmar plan", atencion_plan_path(@atencion), class: "boton",
+            form: { data: { turbo_confirm: "¿Confirmar el plan? Se reservarán los recursos y los insumos." } } %>
+    <% end %>
+    <% if puede?("atenciones:derivar") %>
+      <%= link_to "Derivar", new_atencion_derivacion_path(@atencion),
+            class: plan.derivar? ? "boton boton--peligro" : "boton boton--secundario" %>
+    <% end %>
+    <%= link_to "Volver a la cola", cola_path, class: "boton boton--secundario" %>
+  </div>
+</section>

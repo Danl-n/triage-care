@@ -1,0 +1,36 @@
+<section class="tarjeta">
+  <h2>Plan confirmado: <%= etiqueta_salida(plan.salida) %></h2>
+
+  <dl class="datos">
+    <dt><%= PlanAtencion.human_attribute_name(:especialista) %></dt><dd><%= plan.especialista.nombre_completo %></dd>
+    <% if plan.anestesista %>
+      <dt><%= PlanAtencion.human_attribute_name(:anestesista) %></dt><dd><%= plan.anestesista.nombre_completo %></dd>
+    <% end %>
+    <% if plan.quirofano %>
+      <dt><%= PlanAtencion.human_attribute_name(:quirofano) %></dt><dd><%= plan.quirofano.nombre %></dd>
+    <% end %>
+    <dt><%= PlanAtencion.human_attribute_name(:inicio_estimado) %></dt><dd><%= fecha_hora(plan.inicio_estimado) %></dd>
+    <dt><%= PlanAtencion.human_attribute_name(:fin_estimado) %></dt><dd><%= fecha_hora(plan.fin_estimado) %></dd>
+    <dt><%= PlanAtencion.human_attribute_name(:confirmado_por) %></dt>
+    <dd><%= nombre_usuario(plan.confirmado_por) %> · <%= fecha_hora(plan.created_at) %></dd>
+  </dl>
+
+  <h3>Insumos reservados</h3>
+  <% if plan.reservas_insumo.empty? %>
+    <p>Ninguno.</p>
+  <% else %>
+    <ul>
+      <% plan.reservas_insumo.includes(:insumo).each do |reserva| %>
+        <li><%= reserva.cantidad %> <%= reserva.insumo.unidad %> · <%= reserva.insumo.nombre %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <div class="acciones">
+    <% if @atencion.en_atencion? && puede?("atenciones:cerrar") %>
+      <%= button_to "Cerrar atención", atencion_cierre_path(@atencion), class: "boton",
+            form: { data: { turbo_confirm: "¿Cerrar la atención? Se liberan los recursos y se descuentan los insumos." } } %>
+    <% end %>
+    <%= link_to "Volver a la atención", @atencion, class: "boton boton--secundario" %>
+  </div>
+</section>
