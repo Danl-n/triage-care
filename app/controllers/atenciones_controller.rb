@@ -11,7 +11,7 @@ class AtencionesController < ApplicationController
   end
 
   def new
-    @atencion = Atencion.new(hora_llegada: Time.current.change(sec: 0))
+    @atencion = Atencion.new(hora_llegada: Configuracion.ahora.change(sec: 0))
   end
 
   def edit

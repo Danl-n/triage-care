@@ -1,4 +1,6 @@
 class Quirofano < ApplicationRecord
+  has_many :planes_atencion, dependent: :restrict_with_error
+
   enum :estado, { disponible: "disponible", ocupado: "ocupado", mantenimiento: "mantenimiento" },
        validate: true
 

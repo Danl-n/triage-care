@@ -27,4 +27,7 @@ ActiveSupport::Inflector.inflections(:en) do |inflect|
   inflect.irregular "atencion", "atenciones"
   inflect.irregular "rol", "roles"
   inflect.irregular "permiso_especial", "permisos_especiales"
+  inflect.irregular "configuracion", "configuraciones"
+  inflect.irregular "plan_atencion", "planes_atencion"
+  inflect.irregular "reserva_insumo", "reservas_insumo"
 end

@@ -55,6 +55,15 @@ es:
       permiso:
         one: Permiso
         other: Permisos
+      configuracion:
+        one: Configuración
+        other: Configuraciones
+      plan_atencion:
+        one: Plan de atención
+        other: Planes de atención
+      reserva_insumo:
+        one: Reserva de insumo
+        other: Reservas de insumos
 
     attributes:
       provincia:
@@ -71,6 +80,8 @@ es:
         medicos: médicos
         motivos_consulta: motivos de consulta
       medico:
+        planes_como_especialista: planes de atención como especialista
+        planes_como_anestesista: planes de atención como anestesista
         cedula: Cédula
         nombres: Nombres
         apellidos: Apellidos
@@ -88,12 +99,16 @@ es:
         modalidad: Modalidad
         tiempo_llegada_minutos: Tiempo de llegada (minutos)
       quirofano:
+        planes_atencion: planes de atención
         nombre: Nombre
         estado: Estado
       insumo:
         nombre: Nombre
         unidad: Unidad
         stock_disponible: Stock disponible
+        stock_reservado: Stock reservado
+        stock_libre: Stock libre
+        reservas_insumo: reservas de planes de atención
         insumos_requeridos: motivos de consulta que lo requieren
       motivo_consulta:
         nombre: Nombre
@@ -116,6 +131,7 @@ es:
         descripcion: Descripción
         hospitales_referencia: hospitales de referencia
       hospital_referencia:
+        derivaciones: derivaciones
         nombre: Nombre
         tipo_red: Tipo de red
         tipo_red_id: Tipo de red
@@ -139,6 +155,7 @@ es:
         provincia_id: Provincia
         atenciones: atenciones
       atencion:
+        plan_atencion: plan de atención
         paciente: Paciente
         paciente_id: Paciente
         motivo_consulta: Motivo de consulta
@@ -165,6 +182,7 @@ es:
         proxima_toma: Próxima toma
         alerta_deterioro: Alerta de deterioro
       user:
+        planes_confirmados: planes confirmados
         email_address: Correo electrónico
         password: Contraseña
         password_confirmation: Confirmación de la contraseña
@@ -181,6 +199,25 @@ es:
         descripcion: Descripción
         rol_permisos: roles
         usuario_permisos: usuarios
+      configuracion:
+        hora_simulada: Hora simulada
+      plan_atencion:
+        atencion: Atención
+        salida: Salida
+        especialista: Especialista
+        anestesista: Anestesista
+        quirofano: Quirófano
+        inicio_estimado: Inicio estimado
+        fin_estimado: Fin estimado
+        confirmado_por: Confirmado por
+        hospital_destino: Hospital de destino
+        hospital_destino_id: Hospital de destino
+        tipo_red_id: Tipo de red
+        motivo_derivacion: Motivo de la derivación
+        reservas_insumo: insumos reservados
+      reserva_insumo:
+        insumo: Insumo
+        cantidad: Cantidad
 
     errors:
       messages:
@@ -198,6 +235,8 @@ es:
         no_futura: no puede ser una fecha futura
         atencion_abierta: ya tiene una atención abierta (en espera o en atención)
         atencion_cerrada: La atención está finalizada o derivada y no admite nuevas tomas
+        menor_que_reservado: no puede ser menor que el stock reservado (%{reservado})
+        no_pertenece_a_tipo_red: no pertenece al tipo de red seleccionado
 
   enums:
     turno:
@@ -219,6 +258,12 @@ es:
         en_atencion: En atención
         finalizada: Finalizada
         derivada: Derivada
+    plan_atencion:
+      salida:
+        atender: Atender ahora
+        esperar: Esperar recurso
+        llamar: Llamar especialista
+        derivar: Recomendar derivación
     toma:
       conciencia:
         A: "A · Alerta"

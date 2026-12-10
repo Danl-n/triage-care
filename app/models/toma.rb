@@ -8,8 +8,8 @@ class Toma < ApplicationRecord
   # Escala ACVPU. Con prefix: true los métodos quedan legibles: conciencia_A?, conciencia_V?...
   enum :conciencia, { A: "A", C: "C", V: "V", P: "P", U: "U" }, prefix: true, validate: true
 
-  # Hora de la toma: por defecto, el momento en que se registra.
-  attribute :tomada_en, default: -> { Time.current }
+  # Hora de la toma: por defecto, el momento en que se registra (la hora simulada si está activa).
+  attribute :tomada_en, default: -> { Configuracion.ahora }
 
   validates :tomada_en, presence: true
   validates :frecuencia_respiratoria, numericality: { only_integer: true, in: 0..80 }

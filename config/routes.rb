@@ -39,6 +39,8 @@ Rails.application.routes.draw do
 
   # Los 4 niveles se crean por seed: solo se consultan y se editan.
   resources :niveles_riesgo, only: %i[ index show edit update ]
+  # Configuración del sistema (fila única): la hora simulada se edita desde la pantalla de niveles.
+  resource :configuracion, only: %i[ update ]
 
   get "up" => "rails/health#show", as: :rails_health_check
 end

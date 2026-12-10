@@ -7,6 +7,8 @@ class User < ApplicationRecord
   has_many :tomas_registradas, class_name: "Toma", foreign_key: :registrada_por_id,
                                inverse_of: :registrada_por, dependent: :restrict_with_error
   has_one :medico, foreign_key: :usuario_id, inverse_of: :usuario, dependent: :nullify
+  has_many :planes_confirmados, class_name: "PlanAtencion", foreign_key: :confirmado_por_id,
+                                inverse_of: :confirmado_por, dependent: :restrict_with_error
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
 

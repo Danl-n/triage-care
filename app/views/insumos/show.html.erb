@@ -4,6 +4,8 @@
 
 <p><strong><%= Insumo.human_attribute_name(:unidad) %>:</strong> <%= @insumo.unidad %></p>
 <p><strong><%= Insumo.human_attribute_name(:stock_disponible) %>:</strong> <%= @insumo.stock_disponible %></p>
+<p><strong><%= Insumo.human_attribute_name(:stock_reservado) %>:</strong> <%= @insumo.stock_reservado %></p>
+<p><strong><%= Insumo.human_attribute_name(:stock_libre) %>:</strong> <%= @insumo.stock_libre %></p>
 
 <div class="acciones">
   <% if puede?("insumos:gestionar") %>

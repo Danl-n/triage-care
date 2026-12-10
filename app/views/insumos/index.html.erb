@@ -12,6 +12,8 @@
       <th><%= Insumo.human_attribute_name(:nombre) %></th>
       <th><%= Insumo.human_attribute_name(:unidad) %></th>
       <th><%= Insumo.human_attribute_name(:stock_disponible) %></th>
+      <th><%= Insumo.human_attribute_name(:stock_reservado) %></th>
+      <th><%= Insumo.human_attribute_name(:stock_libre) %></th>
       <th>Acciones</th>
     </tr>
   </thead>
@@ -21,6 +23,8 @@
         <td><%= insumo.nombre %></td>
         <td><%= insumo.unidad %></td>
         <td><%= insumo.stock_disponible %></td>
+        <td><%= insumo.stock_reservado %></td>
+        <td><%= insumo.stock_libre %></td>
         <td>
           <%= link_to "Ver", insumo %>
           <%= link_to "Editar", edit_insumo_path(insumo) if puede?("insumos:gestionar") %>

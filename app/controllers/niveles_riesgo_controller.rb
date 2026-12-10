@@ -6,6 +6,7 @@ class NivelesRiesgoController < ApplicationController
 
   def index
     @niveles_riesgo = NivelRiesgo.por_prioridad
+    @configuracion = Configuracion.actual
   end
 
   def show

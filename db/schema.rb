@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_10_140005) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_150003) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -38,6 +38,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_140005) do
     t.index ["provincia_id"], name: "index_cantones_on_provincia_id"
   end
 
+  create_table "configuraciones", force: :cascade do |t|
+    t.datetime "hora_simulada"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "(true)", name: "index_configuraciones_fila_unica", unique: true
+  end
+
   create_table "especialidades", force: :cascade do |t|
     t.string "nombre", null: false
     t.datetime "created_at", null: false
@@ -61,8 +68,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_140005) do
     t.integer "stock_disponible", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "stock_reservado", default: 0, null: false
     t.index ["nombre"], name: "index_insumos_on_nombre", unique: true
     t.check_constraint "stock_disponible >= 0", name: "insumos_stock_no_negativo"
+    t.check_constraint "stock_reservado >= 0 AND stock_reservado <= stock_disponible", name: "insumos_reservado_en_rango"
   end
 
   create_table "insumos_requeridos", force: :cascade do |t|
@@ -142,6 +151,29 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_140005) do
     t.check_constraint "codigo::text ~ '^[a-z_]+:[a-z_]+$'::text", name: "permisos_codigo_recurso_accion"
   end
 
+  create_table "planes_atencion", force: :cascade do |t|
+    t.bigint "atencion_id", null: false
+    t.string "salida", null: false
+    t.bigint "especialista_id"
+    t.bigint "anestesista_id"
+    t.bigint "quirofano_id"
+    t.datetime "inicio_estimado"
+    t.datetime "fin_estimado"
+    t.bigint "confirmado_por_id", null: false
+    t.bigint "hospital_destino_id"
+    t.text "motivo_derivacion"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["anestesista_id"], name: "index_planes_atencion_on_anestesista_id"
+    t.index ["atencion_id"], name: "index_planes_atencion_on_atencion_id", unique: true
+    t.index ["confirmado_por_id"], name: "index_planes_atencion_on_confirmado_por_id"
+    t.index ["especialista_id"], name: "index_planes_atencion_on_especialista_id"
+    t.index ["hospital_destino_id"], name: "index_planes_atencion_on_hospital_destino_id"
+    t.index ["quirofano_id"], name: "index_planes_atencion_on_quirofano_id"
+    t.check_constraint "salida::text = 'derivar'::text AND hospital_destino_id IS NOT NULL AND motivo_derivacion IS NOT NULL OR salida::text <> 'derivar'::text AND especialista_id IS NOT NULL AND inicio_estimado IS NOT NULL AND fin_estimado > inicio_estimado", name: "planes_atencion_datos_segun_salida"
+    t.check_constraint "salida::text = ANY (ARRAY['atender'::character varying, 'esperar'::character varying, 'llamar'::character varying, 'derivar'::character varying]::text[])", name: "planes_atencion_salida_valida"
+  end
+
   create_table "provincias", force: :cascade do |t|
     t.string "codigo", limit: 2, null: false
     t.string "nombre", null: false
@@ -158,6 +190,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_140005) do
     t.datetime "updated_at", null: false
     t.index ["nombre"], name: "index_quirofanos_on_nombre", unique: true
     t.check_constraint "estado::text = ANY (ARRAY['disponible'::character varying, 'ocupado'::character varying, 'mantenimiento'::character varying]::text[])", name: "quirofanos_estado_valido"
+  end
+
+  create_table "reservas_insumo", force: :cascade do |t|
+    t.bigint "plan_atencion_id", null: false
+    t.bigint "insumo_id", null: false
+    t.integer "cantidad", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["insumo_id"], name: "index_reservas_insumo_on_insumo_id"
+    t.index ["plan_atencion_id", "insumo_id"], name: "index_reservas_insumo_on_plan_atencion_id_and_insumo_id", unique: true
+    t.index ["plan_atencion_id"], name: "index_reservas_insumo_on_plan_atencion_id"
+    t.check_constraint "cantidad > 0", name: "reservas_insumo_cantidad_positiva"
   end
 
   create_table "rol_permisos", force: :cascade do |t|
@@ -277,6 +321,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_140005) do
   add_foreign_key "medicos", "users", column: "usuario_id"
   add_foreign_key "motivos_consulta", "especialidades"
   add_foreign_key "pacientes", "cantones"
+  add_foreign_key "planes_atencion", "atenciones"
+  add_foreign_key "planes_atencion", "hospitales_referencia", column: "hospital_destino_id"
+  add_foreign_key "planes_atencion", "medicos", column: "anestesista_id"
+  add_foreign_key "planes_atencion", "medicos", column: "especialista_id"
+  add_foreign_key "planes_atencion", "quirofanos"
+  add_foreign_key "planes_atencion", "users", column: "confirmado_por_id"
+  add_foreign_key "reservas_insumo", "insumos"
+  add_foreign_key "reservas_insumo", "planes_atencion"
   add_foreign_key "rol_permisos", "permisos"
   add_foreign_key "rol_permisos", "roles"
   add_foreign_key "sessions", "users"

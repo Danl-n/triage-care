@@ -7,7 +7,8 @@ class ColaController < ApplicationController
     # Sin toma no hay nivel de riesgo: esas atenciones se muestran aparte, por orden de llegada.
     @sin_valorar, valoradas = en_espera.partition { |atencion| atencion.ultima_toma.nil? }
 
-    @priorizador = Triage::PriorizadorCola.new
+    @ahora = Configuracion.ahora
+    @priorizador = Triage::PriorizadorCola.new(ahora: @ahora)
     @cola = @priorizador.ordenar(valoradas)
   end
 end

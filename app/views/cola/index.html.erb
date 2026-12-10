@@ -5,7 +5,7 @@
 <p>
   <small>
     Atenciones en espera, ordenadas por nivel de riesgo, minutos de espera excedida y hora de llegada.
-    Calculada a las <%= fecha_hora(Time.current) %>.
+    Calculada a las <%= fecha_hora(@ahora) %>.
   </small>
 </p>
 
@@ -75,7 +75,7 @@
           <td><%= @priorizador.minutos_excedidos(atencion) %></td>
           <td>
             <%= fecha_hora(toma.proxima_toma) %>
-            <% if toma.proxima_toma.past? %><br><small>Vencida</small><% end %>
+            <% if toma.proxima_toma < @ahora %><br><small>Vencida</small><% end %>
           </td>
           <td>
             <%= link_to "Ver", atencion %>

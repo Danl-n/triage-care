@@ -1,5 +1,7 @@
 class HospitalReferencia < ApplicationRecord
   belongs_to :tipo_red
+  has_many :derivaciones, class_name: "PlanAtencion", foreign_key: :hospital_destino_id,
+                          inverse_of: :hospital_destino, dependent: :restrict_with_error
 
   normalizes :nombre, with: ->(nombre) { nombre.strip }
 

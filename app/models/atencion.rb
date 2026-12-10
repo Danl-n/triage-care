@@ -5,6 +5,7 @@ class Atencion < ApplicationRecord
   belongs_to :motivo_consulta
   has_many :tomas, dependent: :restrict_with_error
   has_one :ultima_toma, -> { order(tomada_en: :desc) }, class_name: "Toma"
+  has_one :plan_atencion, dependent: :restrict_with_error
 
   enum :estado, { en_espera: "en_espera", en_atencion: "en_atencion",
                   finalizada: "finalizada", derivada: "derivada" }, validate: true
@@ -30,11 +31,16 @@ class Atencion < ApplicationRecord
     ultima_toma&.espera_maxima_hasta
   end
 
+  # Nivel de riesgo vigente (el de la última toma). Lo usa la etapa 2 para el límite de derivación.
+  def nivel_riesgo
+    ultima_toma&.nivel_riesgo
+  end
+
   private
     def hora_llegada_no_futura
       return if hora_llegada.blank?
 
-      errors.add(:hora_llegada, :no_futura) if hora_llegada > Time.current
+      errors.add(:hora_llegada, :no_futura) if hora_llegada > Configuracion.ahora
     end
 
     def paciente_sin_otra_atencion_abierta

@@ -33,3 +33,30 @@
     <% end %>
   </tbody>
 </table>
+
+<%# Hora simulada del sistema: permite reproducir escenarios (por ejemplo, el Ejemplo 4 a las 14:00). %>
+<section class="tarjeta">
+  <h2>Hora del sistema</h2>
+  <p>
+    <% if @configuracion.hora_simulada? %>
+      <strong>Simulada:</strong> <%= fecha_hora(@configuracion.hora_simulada) %>
+    <% else %>
+      <strong>Real:</strong> <%= fecha_hora(Time.current) %>
+    <% end %>
+  </p>
+
+  <% if puede?("configuracion:gestionar") %>
+    <%= form_with(model: @configuracion, url: configuracion_path, method: :patch) do |form| %>
+      <div class="campo">
+        <%= form.label :hora_simulada %>
+        <%= form.datetime_field :hora_simulada %>
+      </div>
+      <%= form.submit "Guardar hora simulada" %>
+    <% end %>
+
+    <% if @configuracion.hora_simulada? %>
+      <%= button_to "Usar la hora real", configuracion_path, method: :patch,
+            params: { configuracion: { hora_simulada: "" } }, class: "boton boton--secundario" %>
+    <% end %>
+  <% end %>
+</section>
