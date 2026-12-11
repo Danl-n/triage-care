@@ -157,7 +157,8 @@ ColaController#index ──► Triage::PriorizadorCola.new(ahora:).ordenar(atenc
 4. **Inicio estimado** = el más tardío entre especialista, anestesista y quirófano; **fin** = inicio + duración.
 5. **Salida** (Chain of Responsibility, en este orden): **Derivar** (falta un recurso requerido, faltan insumos o
    el tiempo hasta el inicio supera el límite de derivación del nivel) → **Atender ahora** (inicio = ahora) →
-   **Llamar especialista** (el elegido está de llamada) → **Esperar recurso**.
+   **Llamar especialista** (el elegido está de llamada y hay que convocarlo: su disponibilidad es ahora + tiempo
+   de llegada) → **Esperar recurso** (incluye al especialista de llamada que ya está en el hospital por otro plan).
 6. Después de cada plan, sus recursos se **reservan en memoria**: el siguiente paciente los ve ocupados
    (**el más grave gana**). Una derivación no reserva nada.
 7. El médico **confirma** el plan (se guarda en `planes_atencion`, se reservan los insumos y la atención pasa a
@@ -180,6 +181,7 @@ en curso), quirófano libre y cardióloga solo de llamada (25 min).
 |---|---|---|---|
 | 1 | Alto (límite 30 min) | Abdomen agudo, 90 min, quirófano y anestesista | **Esperar recurso**, inicio 14:20 |
 | 2 | Medio (límite 60 min) | Dolor torácico, 30 min | **Llamar especialista**, inicio 14:25 |
+| Rosa (seeds) | Bajo (límite 240 min) | Dolor torácico, 30 min | **Esperar recurso**, inicio 14:55 (la cardióloga ya fue convocada para el paciente 2) |
 | 1 (variante) | Alto | Anestesista ocupada hasta las 14:45 | **Derivar** (45 min supera el límite de 30) |
 
 ### Arquitectura de la etapa 2
@@ -315,14 +317,14 @@ bin/rails db:test:prepare
 bin/rails test
 ```
 
-**262 pruebas (Minitest):**
+**266 pruebas (Minitest):**
 - Validador de cédula: casos válidos, código 30, formato, provincia, tercer dígito y verificador.
 - Modelos: Paciente, Turno, Provincia, Cantón, Motivo de consulta, Usuario (permisos del rol y especiales),
   Atención, Toma, **Configuración** (fila única y hora simulada), **Insumo** (stock reservado) y **PlanAtencion**
   (datos según la salida, hospital de la red elegida y CHECK en la base).
 - **Servicios del core** ([`test/services/triage/`](test/services/triage/)): etapa 1 (tablas NEWS2, escalas,
   clasificador, priorizador y ejemplos 1 a 3) y etapa 2 (relojes, disponibilidad por modalidad, selectores,
-  estado de recursos, cada regla de la cadena y su orden, planificador, asignador con el **Ejemplo 4 y su variante**,
+  estado de recursos, cada regla de la cadena y su orden, planificador, asignador con el **Ejemplo 4, su variante y el caso de Rosa**,
   "el más grave gana" y el cargador desde la base).
 - **Autorización:** acceso permitido y denegado por rol en los controladores principales, 403 en JSON y botones
   ocultos en las vistas.
@@ -331,7 +333,8 @@ bin/rails test
 - Controladores: CRUD de cada entidad, endpoints JSON, formularios manipulados, cola, dashboard y usuarios.
 
 La lógica del core se desarrolló con **TDD**: en el historial, cada commit `test(triage): ... (en rojo)` va seguido
-del commit `feat(triage): ...` que pone las pruebas en verde (etapa 1: `05f3ad0` → `cb2cc0c`; etapa 2: `ce0b921` → `2195049`).
+del commit `feat(triage): ...` que pone las pruebas en verde (etapa 1: `05f3ad0` → `cb2cc0c`; etapa 2: `ce0b921` → `2195049`). Los ajustes posteriores
+siguen el mismo ciclo con un commit `fix(triage): ...` (regla de *Llamar especialista*: `69fa556` → el `fix(triage)` que le sigue).
 
 Calidad: `bin/rubocop` (sin observaciones) y `bin/brakeman` (sin advertencias).
 

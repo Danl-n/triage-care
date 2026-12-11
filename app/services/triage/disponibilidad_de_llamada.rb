@@ -1,11 +1,16 @@
 module Triage
-  # Estrategia para un médico de llamada. Si no está ocupado, hay que llamarlo: llega dentro de
-  # su tiempo de llegada. Si está ocupado, ya está en el hospital: queda libre al terminar.
+  # Estrategia para un médico de llamada. Si no está ocupado, no está en el hospital: hay que
+  # convocarlo y llega dentro de su tiempo de llegada. Si está ocupado, ya vino por otro plan:
+  # queda libre al terminar y no hay que volver a llamarlo.
   class DisponibilidadDeLlamada
     def disponible_desde(turno, ahora:, ocupado_hasta:)
-      return [ ahora, ocupado_hasta ].max if ocupado_hasta
+      return ahora + turno.tiempo_llegada_minutos.minutes if por_convocar?(ocupado_hasta: ocupado_hasta)
 
-      ahora + turno.tiempo_llegada_minutos.minutes
+      [ ahora, ocupado_hasta ].max
+    end
+
+    def por_convocar?(ocupado_hasta:)
+      ocupado_hasta.nil?
     end
   end
 end

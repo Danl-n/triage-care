@@ -16,10 +16,12 @@ module Triage
 
     private
       def asignacion_para(turno, estado)
-        desde = FabricaDisponibilidad.para(turno.modalidad)
-                                     .disponible_desde(turno, ahora: @ahora,
-                                                              ocupado_hasta: estado.medico_ocupado_hasta(turno.medico))
-        Asignacion.new(recurso: turno.medico, disponible_desde: desde, modalidad: turno.modalidad)
+        estrategia = FabricaDisponibilidad.para(turno.modalidad)
+        ocupado_hasta = estado.medico_ocupado_hasta(turno.medico)
+
+        Asignacion.new(recurso: turno.medico, modalidad: turno.modalidad,
+                       disponible_desde: estrategia.disponible_desde(turno, ahora: @ahora, ocupado_hasta: ocupado_hasta),
+                       por_convocar: estrategia.por_convocar?(ocupado_hasta: ocupado_hasta))
       end
   end
 end

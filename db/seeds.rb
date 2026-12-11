@@ -266,7 +266,8 @@ if Atencion.none?
   registrar_toma.call(luis, 5, signos.call(16, 98, false, 125, 76, "A", 36.7))
 
   # Escala 2 de SpO2: 90 % con oxígeno vale 0 (en la escala 1 valdría 3). NEWS2 4 → Bajo.
-  # Dolor torácico después de Ana: la cardióloga ya está reservada para Ana (el más grave gana).
+  # Dolor torácico después de Ana: la cardióloga ya fue convocada para Ana (el más grave gana) y queda en el
+  # hospital hasta las 14:55, así que no se la vuelve a llamar → Esperar recurso, inicio 14:55.
   rosa = abrir_atencion.call("1710101013", "Dolor torácico agudo", 25, escala_2: true)
   registrar_toma.call(rosa, 5, signos.call(22, 90, true, 120, 88, "A", 37.2))
 
