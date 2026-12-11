@@ -36,6 +36,14 @@ class Triage::DisponibilidadTest < ActiveSupport::TestCase
     assert_equal fin, estrategia.disponible_desde(turno(CARDIOLOGO, "de_llamada", 25), ahora: CATORCE, ocupado_hasta: fin)
   end
 
+  test "solo hay que convocar al médico de llamada que no está ocupado" do
+    de_llamada = Triage::DisponibilidadDeLlamada.new
+
+    assert de_llamada.por_convocar?(ocupado_hasta: nil)
+    assert_not de_llamada.por_convocar?(ocupado_hasta: CATORCE + 10.minutes)
+    assert_not Triage::DisponibilidadPresencial.new.por_convocar?(ocupado_hasta: nil)
+  end
+
   test "la fábrica elige la estrategia según la modalidad del turno" do
     assert_instance_of Triage::DisponibilidadPresencial, Triage::FabricaDisponibilidad.para("presencial")
     assert_instance_of Triage::DisponibilidadDeLlamada, Triage::FabricaDisponibilidad.para("de_llamada")

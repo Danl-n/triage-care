@@ -20,6 +20,17 @@ class Triage::SelectoresTest < ActiveSupport::TestCase
     assert_equal CARDIOLOGO, asignacion.recurso
     assert_equal CATORCE + 25.minutes, asignacion.disponible_desde
     assert asignacion.de_llamada?
+    assert asignacion.por_convocar?
+  end
+
+  test "un médico de llamada ocupado ya está en el hospital: no hay que convocarlo" do
+    turnos = [ turno(CARDIOLOGO, "de_llamada", 25) ]
+    situacion = estado(turnos: turnos, medicos_ocupados: { CARDIOLOGO.id => CATORCE + 55.minutes })
+
+    asignacion = Triage::SelectorMedico.new(ahora: CATORCE).elegir(turnos, situacion)
+
+    assert_equal CATORCE + 55.minutes, asignacion.disponible_desde
+    assert_not asignacion.por_convocar?
   end
 
   test "en un empate gana el médico presencial" do

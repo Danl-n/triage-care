@@ -47,13 +47,21 @@ class Triage::ReglasSalidaTest < ActiveSupport::TestCase
     assert_equal "atender", resolver.salida
   end
 
-  test "llama al especialista si el elegido está de llamada" do
-    de_llamada = Triage::Asignacion.new(recurso: CARDIOLOGO, disponible_desde: CATORCE + 25.minutes, modalidad: "de_llamada")
+  test "llama al especialista si el elegido está de llamada y hay que convocarlo" do
+    de_llamada = Triage::Asignacion.new(recurso: CARDIOLOGO, disponible_desde: CATORCE + 25.minutes,
+                                        modalidad: "de_llamada", por_convocar: true)
 
     decision = resolver(especialista: de_llamada, inicio: CATORCE + 25.minutes)
 
     assert_equal "llamar", decision.salida
-    assert_match "25 min", decision.razon
+    assert_match "llega en 25 min", decision.razon
+  end
+
+  test "no llama al especialista de llamada que ya está en el hospital por otro plan: lo espera" do
+    ya_convocado = Triage::Asignacion.new(recurso: CARDIOLOGO, disponible_desde: CATORCE + 25.minutes,
+                                          modalidad: "de_llamada", por_convocar: false)
+
+    assert_equal "esperar", resolver(especialista: ya_convocado, inicio: CATORCE + 25.minutes).salida
   end
 
   test "espera el recurso en cualquier otro caso" do
@@ -61,7 +69,8 @@ class Triage::ReglasSalidaTest < ActiveSupport::TestCase
   end
 
   test "derivar tiene prioridad sobre llamar: el orden de la cadena importa" do
-    de_llamada = Triage::Asignacion.new(recurso: CARDIOLOGO, disponible_desde: CATORCE + 45.minutes, modalidad: "de_llamada")
+    de_llamada = Triage::Asignacion.new(recurso: CARDIOLOGO, disponible_desde: CATORCE + 45.minutes,
+                                        modalidad: "de_llamada", por_convocar: true)
 
     assert_equal "derivar", resolver(especialista: de_llamada, inicio: CATORCE + 45.minutes).salida
   end

@@ -32,6 +32,22 @@ class Triage::AsignadorRecursosTest < ActiveSupport::TestCase
     assert_equal "llamar", plan_2.salida
   end
 
+  test "ejemplo 4, Rosa: el cardiólogo ya fue convocado para Ana, así que Rosa espera y no se lo vuelve a llamar" do
+    rosa = Atencion.new(id: 3, motivo_consulta: DOLOR_TORACICO, nivel_riesgo: BAJO)
+
+    plan_1, plan_2, plan_rosa = @asignador.asignar([ @paciente_1, @paciente_2, rosa ], estado_ejemplo_4)
+
+    # El cardiólogo llega a las 14:25 para Ana y queda en el hospital hasta las 14:55.
+    assert_equal "esperar", plan_rosa.salida
+    assert_equal CARDIOLOGO, plan_rosa.especialista.recurso
+    assert_equal CATORCE + 55.minutes, plan_rosa.inicio
+    assert_equal CATORCE + 85.minutes, plan_rosa.fin
+
+    # José y Ana no cambian.
+    assert_equal [ "esperar", CATORCE + 20.minutes ], [ plan_1.salida, plan_1.inicio ]
+    assert_equal [ "llamar", CATORCE + 25.minutes ], [ plan_2.salida, plan_2.inicio ]
+  end
+
   test "el más grave gana: el siguiente paciente ve ocupados los recursos reservados en memoria" do
     paciente_3 = Atencion.new(id: 3, motivo_consulta: HERIDA_QUIRURGICA, nivel_riesgo: MEDIO)
 

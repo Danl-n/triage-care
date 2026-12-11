@@ -40,6 +40,7 @@ module RecursosDePrueba
 
   ALTO = Nivel.new(nombre: "Alto", limite_derivacion_minutos: 30)
   MEDIO = Nivel.new(nombre: "Medio", limite_derivacion_minutos: 60)
+  BAJO = Nivel.new(nombre: "Bajo", limite_derivacion_minutos: 240)
 
   GASAS = Insumo.new(id: 1, nombre: "Gasas estériles")
   QUIROFANO_1 = Quirofano.new(id: 1, nombre: "Quirófano 1", estado: "disponible")
