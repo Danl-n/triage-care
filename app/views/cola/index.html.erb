@@ -40,54 +40,37 @@
   </table>
 <% end %>
 
-<h2>En espera (<%= @cola.cola.size %>)</h2>
+<h2>En espera (<%= @filas.size %>)</h2>
 
-<% if @cola.cola.empty? %>
-  <p>No hay pacientes valorados en espera.</p>
-<% else %>
-  <table class="tabla">
-    <thead>
-      <tr>
-        <th>#</th>
-        <th><%= Toma.human_attribute_name(:nivel_riesgo) %></th>
-        <th><%= Toma.human_attribute_name(:puntaje_total) %></th>
-        <th><%= Atencion.human_attribute_name(:paciente) %></th>
-        <th><%= Atencion.human_attribute_name(:motivo_consulta) %></th>
-        <th><%= Atencion.human_attribute_name(:hora_llegada) %></th>
-        <th>Espera excedida</th>
-        <th><%= Toma.human_attribute_name(:proxima_toma) %></th>
-        <th>Salida del plan</th>
-        <th>Inicio estimado</th>
-        <th>Acciones</th>
+<table class="tabla">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Nivel de riesgo</th>
+      <th>NEWS2</th>
+      <th>Paciente</th>
+      <th>Motivo de consulta</th>
+      <th>Hora de llegada</th>
+      <th>Espera excedida</th>
+      <th>Próxima toma</th>
+      <th>Salida del plan</th>
+      <th>Inicio estimado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @filas.each.with_index(1) do |fila, posicion| %>
+      <tr class="tabla__fila tabla__fila--<%= fila[:nivel].parameterize %>">
+        <td><%= posicion %></td>
+        <td><span class="etiqueta etiqueta--<%= fila[:nivel].parameterize %>"><%= fila[:nivel] %></span></td>
+        <td><%= fila[:news2] %></td>
+        <td><%= fila[:paciente] %></td>
+        <td><%= fila[:motivo] %></td>
+        <td><%= fila[:llegada] %></td>
+        <td><%= fila[:excedida] %> min</td>
+        <td><%= fila[:proxima_toma] %></td>
+        <td><%= etiqueta_salida(fila[:salida]) %></td>
+        <td><%= fila[:inicio] %></td>
       </tr>
-    </thead>
-    <tbody>
-      <% @cola.cola.each.with_index(1) do |atencion, posicion| %>
-        <% toma = atencion.ultima_toma %>
-        <% plan = @cola.plan_de(atencion) %>
-        <tr class="tabla__fila tabla__fila--<%= toma.nivel_riesgo.nombre.parameterize %>">
-          <td><%= posicion %></td>
-          <td>
-            <%= etiqueta_nivel(toma.nivel_riesgo) %>
-            <% if toma.alerta_deterioro %><br><small class="texto-alerta">Alerta de deterioro</small><% end %>
-          </td>
-          <td><%= toma.puntaje_total %></td>
-          <td><%= atencion.paciente.cedula_y_nombre %></td>
-          <td><%= atencion.motivo_consulta.nombre %></td>
-          <td><%= hora(atencion.hora_llegada) %></td>
-          <td><%= @cola.priorizador.minutos_excedidos(atencion) %> min</td>
-          <td>
-            <%= hora(toma.proxima_toma) %>
-            <% if toma.proxima_toma < @cola.ahora %><br><small class="texto-alerta">Vencida</small><% end %>
-          </td>
-          <td><%= etiqueta_salida(plan.salida) %></td>
-          <td><%= hora(plan.inicio).presence || "—" %></td>
-          <td>
-            <%= link_to "Plan", atencion_plan_path(atencion) %>
-            <%= link_to "Nueva toma", new_atencion_toma_path(atencion) if puede?("tomas:crear") %>
-          </td>
-        </tr>
-      <% end %>
-    </tbody>
-  </table>
-<% end %>
+    <% end %>
+  </tbody>
+</table>
